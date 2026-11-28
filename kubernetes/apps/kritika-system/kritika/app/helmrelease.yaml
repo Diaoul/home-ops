@@ -126,6 +126,16 @@ spec:
                   app.kubernetes.io/name: litellm
           ports:
             - port: 4000
+        # Kanidm's OIDC discovery: Cilium checks the gateway IP's backend port, not 443.
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: network
+              podSelector:
+                matchLabels:
+                  gateway.networking.k8s.io/gateway-name: envoy-external
+          ports:
+            - port: 10443
       postgres:
         namespace: database
         podSelector:
