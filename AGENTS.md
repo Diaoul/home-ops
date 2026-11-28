@@ -54,6 +54,9 @@ Layout: `kubernetes/flux/cluster/ks.yaml` is the Flux entrypoint;
 - `kubernetes/flux/cluster/ks.yaml` patches every HelmRelease (CRD upgrades, remediation,
   rollback, history). Grep it before adding an `install:`/`upgrade:` block or flagging one as
   missing; an app sets one only to differ from it.
+- Every OpenRouter `LiteLLMModel` sets `provider: {zdr: true}` under `params.additional`: the
+  OpenRouter account no longer enforces zero data retention for every model group. Only
+  `voyage-code-4-openrouter` goes without, and kritika indexes public repositories only.
 
 ## Comments
 
