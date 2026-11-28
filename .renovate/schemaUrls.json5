@@ -1,0 +1,29 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Update tag-pinned yaml-language-server schema URLs",
+      managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
+      matchStrings: [
+        "\\$schema=https://raw\\.githubusercontent\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/refs/tags/(?<currentValue>[^/\\s]+)/",
+      ],
+      datasourceTemplate: "github-tags",
+    },
+  ],
+  packageRules: [
+    {
+      // In place of ignorePaths, which would also hide resources/ from the manager above.
+      description: "Leave dependencies in app resources files alone",
+      matchFileNames: ["**/resources/**"],
+      enabled: false,
+    },
+    {
+      description: "Except their schema URLs",
+      matchFileNames: ["**/resources/**"],
+      matchManagers: ["custom.regex"],
+      matchDatasources: ["github-tags"],
+      enabled: true,
+    },
+  ],
+}
