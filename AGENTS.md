@@ -56,7 +56,9 @@ Layout: `kubernetes/flux/cluster/ks.yaml` is the Flux entrypoint;
   missing; an app sets one only to differ from it.
 - Every OpenRouter `LiteLLMModel` sets `provider: {zdr: true}` under `params.additional`: the
   OpenRouter account no longer enforces zero data retention for every model group. Only
-  `voyage-code-4-openrouter` goes without, and kritika indexes public repositories only.
+  `voyage-code-4-openrouter` goes without, and kritika indexes public repositories only. A
+  client that sends its own `provider` object replaces the model's, ZDR flag included: never
+  give a LiteLLM client OpenRouter provider routing (Hermes' `provider_routing`).
 
 ## Comments
 
