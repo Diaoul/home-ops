@@ -70,6 +70,20 @@
       },
     },
     {
+      description: "Recyclarr Group",
+      groupName: "recyclarr",
+      matchDatasources: ["docker", "github-tags"],
+      matchPackageNames: [
+        "ghcr.io/recyclarr/recyclarr",
+        "ghcr.io/recyclarr/charts/recyclarr",
+        "recyclarr/recyclarr",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+      minimumGroupSize: 2,
+    },
+    {
       description: "Rook-Ceph Group",
       groupName: "rook-ceph",
       matchDatasources: ["docker"],
