@@ -29,6 +29,12 @@ spec:
       confidence:
         model: litellm/deepseek-v4-1-flash-1017-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
+      embedding:
+        model: litellm/voyage-code-4-openrouter
+        dims: 1024
+        documentPrompt: "Represent the document for retrieval: "
+        queryPrompt: "Represent the query for retrieving supporting documents: "
+        similarFloor: 0.3
       apps:
         github:
           accounts:
