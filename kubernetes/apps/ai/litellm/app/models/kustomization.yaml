@@ -13,3 +13,4 @@ resources:
   - ./minimax-m3-1-flash-openrouter.yaml
   - ./kimi-k3-1-pro-openrouter.yaml
   - ./voyage-code-4-openrouter.yaml
+  - ./zdr-probe.yaml

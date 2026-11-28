@@ -12,6 +12,7 @@ spec:
     - deepseek-v4-1-flash-1017-openrouter
     - minimax-m3-1-flash-openrouter
     - voyage-code-4-openrouter
+    - zdr-probe
   proxyRef: litellm
   proxyNamespace: ai
   secretName: kritika-litellm
