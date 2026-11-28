@@ -12,4 +12,4 @@ resources:
   - ./gpt-6-luna-openrouter.yaml
   - ./minimax-m3-1-flash-openrouter.yaml
   - ./kimi-k3-1-pro-openrouter.yaml
-  - ./voyage-code-4-openrouter.yaml
+  - ./codestral-embed-2505-openrouter.yaml

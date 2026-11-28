@@ -3,17 +3,17 @@
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: voyage-code-4-openrouter
+  name: codestral-embed-2505-openrouter
 spec:
-  modelName: voyage-code-4-openrouter
+  modelName: codestral-embed-2505-openrouter
   params:
-    model: openrouter/mongodb/voyage-code-4
+    model: openrouter/mistralai/codestral-embed-2505
     apiKeyRef:
       name: litellm
       key: OPENROUTER_API_KEY
     additional:
-      # LiteLLM's price list has voyage-code-4 under voyage/ only, so OpenRouter's calls would cost nothing.
-      input_cost_per_token: 0.00000012
+      # LiteLLM's price list has codestral-embed under mistral/ only, so OpenRouter's calls would cost nothing.
+      input_cost_per_token: 0.00000015
   info:
     mode: embedding
-    maxInputTokens: 32000
+    maxInputTokens: 8192
