@@ -101,7 +101,10 @@
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },
-      minimumGroupSize: 2,
+      // talosFactory splits patches into their own branch; talosctl must follow it, and 3
+      // holds the installer and tuppr bumps until the talosctl release is out too.
+      separateMinorPatch: true,
+      minimumGroupSize: 3,
     },
     {
       // A PostgreSQL major is a cluster upgrade, not an image bump: the vchord library and
