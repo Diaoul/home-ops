@@ -107,15 +107,17 @@ the take, with the search that came up empty, is enough.
 `.renovaterc.json5` and the files it extends are the source for how
 Renovate treats this update: the shared `home-operations/renovate-presets`
 and this repository's `.renovate/` (`autoMerge`, `groups`, `labels`,
-`overrides`). The `automerge` rules say whether the PR merges on its own,
-in which case the review is the last look before the merge; the
+`overrides`, `sensitive`). The `automerge` rules say whether the PR merges
+on its own once kritika approves it, in which case the review is the last
+look before the merge. A `sensitive` label means the PR never automerges and
+is merged manually; the
 `groupName` rules say which PRs move several packages at once, each of
 which the review covers; the labels and the shared preset's `!` on a
 major update should agree with the title, and drift between them is
 worth a note.
 
-A `hold` label means the user parked the update on purpose, and
-`just merge` skips it. Find why before judging: `gh api
+A `hold` label means the user parked the update on purpose: the required
+`Hold` check fails while it is set. Find why before judging: `gh api
 repos/<owner>/<repo>/issues/<n>/events` dates the label, and the app's
 `git log` around that date usually carries a revert whose message says
 what blocked it. A blocker outside the repository, such as a private
