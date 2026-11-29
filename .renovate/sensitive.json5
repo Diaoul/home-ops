@@ -21,6 +21,7 @@
         "kubernetes/apps/network/k8s-gateway/**",
         "kubernetes/apps/network/cloudflare-dns/**",
         "kubernetes/apps/network/multus/**",
+        "kubernetes/apps/network/cloudflare-tunnel/**",
         "kubernetes/apps/cert-manager/**",
         // Storage and data
         "kubernetes/apps/rook-ceph/**",
@@ -36,6 +37,8 @@
         "kubernetes/apps/default/vaultwarden/**",
         // Privileged
         "kubernetes/apps/actions-runner-system/**",
+        // CI and the required checks, which run from the pull request's own workflows
+        ".github/**",
         // Household
         "kubernetes/apps/home-automation/home-assistant/**",
         "kubernetes/apps/home-automation/zigbee2mqtt/**",
