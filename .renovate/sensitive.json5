@@ -1,0 +1,50 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
+    {
+      // Extended last in .renovaterc.json5 so it overrides every automerge rule.
+      // Each entry is `<directory>/**`: scripts/renovate-sensitive.sh fails on one that matches nothing.
+      description: "Sensitive packages: never automerged, merged manually",
+      // A dashboard risks nothing in the app it sits beside.
+      matchDatasources: ["!custom.grafana-dashboards"],
+      matchFileNames: [
+        // Nodes
+        "talos/**",
+        "kubernetes/apps/system-upgrade/**",
+        // Bootstrap and shared components
+        "bootstrap/**",
+        "kubernetes/components/**",
+        // Network
+        "kubernetes/apps/kube-system/cilium/**",
+        "kubernetes/apps/kube-system/coredns/**",
+        "kubernetes/apps/network/envoy-gateway/**",
+        "kubernetes/apps/network/k8s-gateway/**",
+        "kubernetes/apps/network/cloudflare-dns/**",
+        "kubernetes/apps/network/multus/**",
+        "kubernetes/apps/cert-manager/**",
+        // Storage and data
+        "kubernetes/apps/rook-ceph/**",
+        "kubernetes/apps/miroir-system/**",
+        "kubernetes/apps/kube-system/snapshot-controller/**",
+        "kubernetes/apps/database/cloudnative-pg/**",
+        "kubernetes/apps/kopiur-system/**",
+        // Deployment
+        "kubernetes/apps/flux-system/flux-operator/**",
+        "kubernetes/apps/flux-system/flux-instance/**",
+        // Auth
+        "kubernetes/apps/security/**",
+        "kubernetes/apps/default/vaultwarden/**",
+        // Privileged
+        "kubernetes/apps/actions-runner-system/**",
+        // Household
+        "kubernetes/apps/home-automation/home-assistant/**",
+        "kubernetes/apps/home-automation/zigbee2mqtt/**",
+        "kubernetes/apps/home-automation/zigbee2mqtt-secondary/**",
+        "kubernetes/apps/database/mosquitto/**",
+        "kubernetes/apps/media/immich/**",
+      ],
+      automerge: false,
+      addLabels: ["sensitive"],
+    },
+  ],
+}

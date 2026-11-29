@@ -13,6 +13,7 @@
     "github>Diaoul/home-ops//.renovate/labels.json5",
     "github>Diaoul/home-ops//.renovate/overrides.json5",
     "github>Diaoul/home-ops//.renovate/schemaUrls.json5",
+    "github>Diaoul/home-ops//.renovate/sensitive.json5",
     ":timezone(Europe/Paris)",
   ],
   suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],

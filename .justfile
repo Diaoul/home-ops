@@ -28,6 +28,7 @@ health:
 validate:
     bash scripts/kubeconform.sh kubernetes
     bash scripts/sops-encrypted.sh
+    bash scripts/renovate-sensitive.sh
     yamllint .
     yamlfmt -lint "**/*.yaml"
     flate test all --path kubernetes
