@@ -64,8 +64,6 @@ spec:
       trigger:
         exclude:
           - {name: forks, expr: pr.fork}
-          - name: renovate-digest-minor
-            expr: 'pr.labels.exists(l, l.name in ["type/digest", "type/minor"])'
     env:
       KRITIKA_OIDC_CLIENT_ID:
         valueFrom:
