@@ -1,0 +1,47 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Approval
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+  pull_request_review:
+    types:
+      - submitted
+      - dismissed
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  pull-requests: read
+
+jobs:
+  approval:
+    name: Approval
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check kritika's approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          REVIEWER: barnour[bot]
+        run: |-
+          # barnour's approval is advisory to GitHub: it has no write access, so this check enforces it.
+          latest=$(gh api --paginate --slurp "repos/${REPO}/pulls/${PR}/reviews" \
+            | jq -r --arg reviewer "${REVIEWER}" \
+              'add | map(select(.user.login == $reviewer)) | last | "\(.state // "NONE") \(.commit_id // "")"')
+          read -r state commit <<< "${latest}"
+          if [[ "${state}" != "APPROVED" || "${commit}" != "${HEAD_SHA}" ]]; then
+            echo "::error::kritika has not approved ${HEAD_SHA} (latest review: ${state} on ${commit:-no commit})."
+            exit 1
+          fi
+          echo "kritika approved ${HEAD_SHA}."
