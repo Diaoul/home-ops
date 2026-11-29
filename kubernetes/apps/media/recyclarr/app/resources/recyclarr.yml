@@ -58,6 +58,7 @@ sonarr:
         - trash_id: bad5bc85573a0134e1e1987c46f67e98 # [Optional] Accessibility
           select_all: true
         - trash_id: f54985e5e96747cef58731f1cf4c9181 # [Streaming Services] Anime
+        - trash_id: 848fd356c200568fc5a6248150e7e7ea # [Streaming Services] French
         # Adding these explicitly opts them out of auto-sync and switches to
         # required + default + select semantics, so the defaults still apply.
         - trash_id: 59c3af66780d08332fdc64e68297098f # [Unwanted] Unwanted Formats
