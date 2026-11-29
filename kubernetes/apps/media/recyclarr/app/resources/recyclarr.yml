@@ -92,11 +92,9 @@ sonarr:
             score: -10000
           - name: FR-MULTi-VO-WEB-2160p
             score: -10000
-      # French preferences (101 for preferred, 0 or -101 for others)
+      # The guide's "prefer VFF over VFQ" scoring (French Audio Versions)
       - trash_ids:
           - 2c29a39a4fdfd6d258799bc4c09731b9 # VFF
-          - 7ae924ee9b2f39df3283c6c0beb8a2aa # VOF
-          - b6816a0e1d4b64bf3550ad3b74b009b6 # VFI
           - 34789ec3caa819f087e23bbf9999daf7 # VF2
         assign_scores_to:
           - name: FR-MULTi-VO-WEB-1080p
@@ -104,7 +102,8 @@ sonarr:
           - name: FR-MULTi-VO-WEB-2160p
             score: 101
       - trash_ids:
-          - 7a7f4e4f58bd1058440236d033a90b67 # VFQ
+          - 7ae924ee9b2f39df3283c6c0beb8a2aa # VOF
+          - b6816a0e1d4b64bf3550ad3b74b009b6 # VFI
           - 802dd70b856c423a9b0cb7f34ac42be1 # VOQ
           - 82085412d9a53ba8d8e46fc624eb701d # VQ
           - 0ce1e39a4676c6692ce47935278dac76 # VFB
@@ -113,6 +112,13 @@ sonarr:
             score: 0
           - name: FR-MULTi-VO-WEB-2160p
             score: 0
+      - trash_ids:
+          - 7a7f4e4f58bd1058440236d033a90b67 # VFQ
+        assign_scores_to:
+          - name: FR-MULTi-VO-WEB-1080p
+            score: -101
+          - name: FR-MULTi-VO-WEB-2160p
+            score: -101
       # Anime
       - trash_ids:
           - 026d5aadd1a6b4e550b134cb6c72b3ca # Uncensored
@@ -209,11 +215,9 @@ radarr:
             score: -10000
           - name: FR-MULTi-VO-UHD
             score: -10000
-      # French preferences (101 for preferred, 0 or -101 for others)
+      # The guide's "prefer VFF over VFQ" scoring (French Audio Versions)
       - trash_ids:
           - 404c08fd0bd67f39b4d8e5709319094e # VFF
-          - 4cafa20d5584f6ba1871d1b8941aa3cb # VOF
-          - 52772f1cad6b5d26c2551f79bc538a50 # VFI
           - 29b5f7b1a5f20f64228786c3ab1bdc7d # VF2
         assign_scores_to:
           - name: FR-MULTi-VO-HD
@@ -221,7 +225,8 @@ radarr:
           - name: FR-MULTi-VO-UHD
             score: 101
       - trash_ids:
-          - b6ace47331a1d3b77942fc18156f6df6 # VFQ
+          - 4cafa20d5584f6ba1871d1b8941aa3cb # VOF
+          - 52772f1cad6b5d26c2551f79bc538a50 # VFI
           - f7caa1942be5cc547c266bd3dbc2cda9 # VOQ
           - 95aa50f71a01c82354a7a2b385f1c4d8 # VQ
           - b3fb499641d7b3c2006be1d9eb014cb3 # VFB
@@ -230,3 +235,10 @@ radarr:
             score: 0
           - name: FR-MULTi-VO-UHD
             score: 0
+      - trash_ids:
+          - b6ace47331a1d3b77942fc18156f6df6 # VFQ
+        assign_scores_to:
+          - name: FR-MULTi-VO-HD
+            score: -101
+          - name: FR-MULTi-VO-UHD
+            score: -101
