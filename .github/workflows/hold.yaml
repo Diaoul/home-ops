@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Hold
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  hold:
+    name: Hold
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the hold label
+        if: contains(github.event.pull_request.labels.*.name, 'hold')
+        run: |-
+          echo "::error::The hold label parks this pull request; remove it to merge."
+          exit 1
