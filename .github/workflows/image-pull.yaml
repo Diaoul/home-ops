@@ -59,6 +59,9 @@ jobs:
     needs: extract
     name: Image Pull - Pull Images
     runs-on: ${{ github.event.repository.name }}-runner
+    env:
+      # renovate: datasource=github-releases depName=siderolabs/talos
+      TALOSCTL_VERSION: v1.14.7
     strategy:
       matrix:
         image: ${{ fromJSON(needs.extract.outputs.images) }}
@@ -70,7 +73,7 @@ jobs:
         with:
           cache: false
           tool_versions: |
-            talosctl latest
+            talosctl ${{ env.TALOSCTL_VERSION }}
 
       - name: Pull Image
         env:
