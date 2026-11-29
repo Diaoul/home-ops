@@ -20,5 +20,15 @@
       matchUpdateTypes: ["major"],
       minimumReleaseAge: "14 days",
     },
+    {
+      description: "Grafana dashboard revisions are patches",
+      matchDatasources: ["custom.grafana-dashboards"],
+      versioning: "regex:^(?<patch>\\d+)$",
+      // The grafanaDashboards preset sets these for majors only.
+      commitMessageExtra: "({{currentVersion}} ➔ {{newVersion}})",
+      commitMessageTopic: "dashboard {{sourceDirectory}}",
+      semanticCommitScope: "grafana-dashboards",
+      semanticCommitType: "chore",
+    },
   ],
 }

@@ -37,5 +37,9 @@
       matchDatasources: ["custom.talos-factory"],
       addLabels: ["renovate/talos"],
     },
+    {
+      matchDatasources: ["custom.grafana-dashboards"],
+      addLabels: ["renovate/grafana-dashboard"],
+    },
   ],
 }

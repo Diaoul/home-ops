@@ -16,6 +16,7 @@
     "github>Diaoul/home-ops//.renovate/sensitive.json5",
     ":timezone(Europe/Paris)",
   ],
+  rebaseWhen: "conflicted",
   suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
   ignorePaths: ["**/*.sops.*"],
   flux: {
