@@ -128,7 +128,7 @@ usually points at a renamed or missing Service; `Accepted=False` usually a wrong
 
 ### renovate
 
-- An old open PR is waiting on the user (one kritika did not approve, a major, or a `sensitive`
+- An old open PR is waiting on the user (one neither kritika nor the user approved, or a `sensitive`
   update). Report it with what the changelog says; don't merge.
 - A stale last successful run: GitHub skips hourly crons, so gaps of a few hours are normal.
   Check `gh run list --workflow renovate.yaml` for failures.

@@ -109,8 +109,9 @@ Renovate treats this update: the shared `home-operations/renovate-presets`
 and this repository's `.renovate/` (`autoMerge`, `groups`, `labels`,
 `overrides`, `sensitive`). The `automerge` rules say whether the PR merges
 on its own once kritika approves it, in which case the review is the last
-look before the merge. A `sensitive` label means the PR never automerges and
-is merged manually; the
+look before the merge. The required `Approval` check passes on kritika's
+approval or the owner's; one kritika withholds waits for the owner's. A
+`sensitive` label means the PR never automerges and is merged manually; the
 `groupName` rules say which PRs move several packages at once, each of
 which the review covers; the labels and the shared preset's `!` on a
 major update should agree with the title, and drift between them is
