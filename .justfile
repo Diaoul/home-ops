@@ -50,10 +50,15 @@ merge type="":
         types=("digest" "patch" "minor")
     fi
 
-    merged=0 hold=0 failing=0 pending=0 errors=0
+    merged=0 hold=0 failing=0 pending=0 unapproved=0 errors=0
     for type in "${types[@]}"; do
-        while IFS=$'\t' read -r pr state; do
+        while IFS=$'\t' read -r pr state approved; do
+            # kritika never approves a major, so those merge on the user's own reading.
+            if [[ "${state}" == "green" && "${type}" != "major" && "${approved}" != "true" ]]; then
+                state=unapproved
+            fi
             case "${state}" in
+                unapproved) unapproved=$((unapproved + 1)) ;;
                 hold) hold=$((hold + 1)) ;;
                 failing) failing=$((failing + 1)) ;;
                 pending) pending=$((pending + 1)) ;;
@@ -69,7 +74,7 @@ merge type="":
             --author app/kornandon \
             --label "type/${type}" \
             --state open \
-            --json number,labels,statusCheckRollup \
+            --json number,labels,statusCheckRollup,latestReviews \
             --jq '.[] | [.number, (
                 if ([.labels[].name] | index("hold")) then "hold"
                 else [.statusCheckRollup[] | (.conclusion // .state // "")] as $r
@@ -77,10 +82,10 @@ merge type="":
                     | if any($r[]; IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) then "failing"
                       elif any($s[]; . != "COMPLETED") or any($r[]; IN("PENDING", "EXPECTED", "")) then "pending"
                       else "green" end
-                end)] | @tsv')
+                end), any(.latestReviews[]; .author.login == "barnour" and .state == "APPROVED")] | @tsv')
     done
 
-    echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${errors} merge errors."
+    echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${unapproved} not approved by kritika, ${errors} merge errors."
     if [[ -z "{{ type }}" ]]; then
         majors=$(gh pr list --author app/kornandon --label type/major --state open --json number --jq length)
         if (( majors > 0 )); then
