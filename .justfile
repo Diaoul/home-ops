@@ -52,11 +52,7 @@ merge type="":
 
     merged=0 hold=0 failing=0 pending=0 unapproved=0 errors=0
     for type in "${types[@]}"; do
-        while IFS=$'\t' read -r pr state approved; do
-            # kritika never approves a major, so those merge on the user's own reading.
-            if [[ "${state}" == "green" && "${type}" != "major" && "${approved}" != "true" ]]; then
-                state=unapproved
-            fi
+        while IFS=$'\t' read -r pr state; do
             case "${state}" in
                 unapproved) unapproved=$((unapproved + 1)) ;;
                 hold) hold=$((hold + 1)) ;;
@@ -74,18 +70,26 @@ merge type="":
             --author app/kornandon \
             --label "type/${type}" \
             --state open \
-            --json number,labels,statusCheckRollup,latestReviews \
+            --json number,labels,statusCheckRollup \
             --jq '.[] | [.number, (
                 if ([.labels[].name] | index("hold")) then "hold"
-                else [.statusCheckRollup[] | (.conclusion // .state // "")] as $r
-                    | [.statusCheckRollup[] | (.status // "COMPLETED")] as $s
-                    | if any($r[]; IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) then "failing"
-                      elif any($s[]; . != "COMPLETED") or any($r[]; IN("PENDING", "EXPECTED", "")) then "pending"
+                # A check that reran, such as Hold on each label Renovate adds, counts by its latest run.
+                else [.statusCheckRollup[] | {
+                        name: (.name // .context),
+                        result: (.conclusion // .state // ""),
+                        status: (.status // "COMPLETED"),
+                        at: (.startedAt // .createdAt // "")
+                    }] | group_by(.name) | map(max_by(.at)) as $checks
+                    | [$checks[] | select(.result | IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) | .name] as $failed
+                    | if $failed == ["Approval"] then "unapproved"
+                      elif $failed != [] then "failing"
+                      elif all($checks[]; .name != "Approval") then "pending"
+                      elif any($checks[]; .status != "COMPLETED" or (.result | IN("PENDING", "EXPECTED", ""))) then "pending"
                       else "green" end
-                end), any(.latestReviews[]; .author.login == "barnour" and .state == "APPROVED")] | @tsv')
+                end)] | @tsv')
     done
 
-    echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${unapproved} not approved by kritika, ${errors} merge errors."
+    echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${unapproved} approved by neither kritika nor you, ${errors} merge errors."
     if [[ -z "{{ type }}" ]]; then
         majors=$(gh pr list --author app/kornandon --label type/major --state open --json number --jq length)
         if (( majors > 0 )); then
