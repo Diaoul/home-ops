@@ -82,7 +82,6 @@ to `main`; a direct push to `main` skips CI, so run it yourself before pushing. 
 through `just` recipes and the lefthook hooks, never by retyping their commands.
 
 All of these come from `.mise.toml`; Python CLIs are `pypi:` tools, not a project venv.
-Konflate also posts a status check with the rendered diff of Flux changes under `kubernetes/`.
 
 Nothing checks `talos/`; validate it against the live cluster (see `talos/README.md`):
 

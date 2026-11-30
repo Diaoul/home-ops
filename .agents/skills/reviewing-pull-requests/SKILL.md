@@ -221,9 +221,6 @@ values never mention:
   `flate test all`, so schemas, encryption, formatting and whether every
   HelmRelease renders are settled. `Image Pull - Success` means a cluster
   node pulled every changed image (`talosctl image pull`), so the tag,
-  digest and platform exist. `Konflate` renders the cluster at the
-  merge-base and the head with flate and puts the rendered changes,
-  blast radius, render failures and danger flags (data loss, privilege)
-  in its check run's output, not a comment: read it with
-  `gh api repos/<owner>/<repo>/commits/<head-sha>/check-runs --jq '.check_runs[] | select(.name=="Konflate") | .output'`.
-  Neither check says the application works with the change.
+  digest and platform exist. No check shows how the manifests change:
+  diff them with flate (references/rendering.md). Neither check says the
+  application works with the change.
