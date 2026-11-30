@@ -67,7 +67,7 @@ merge type="":
                     ;;
             esac
         done < <(gh pr list \
-            --author app/kornandon \
+            --author app/renovate \
             --label "type/${type}" \
             --state open \
             --json number,labels,statusCheckRollup \
@@ -91,7 +91,7 @@ merge type="":
 
     echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${unapproved} approved by neither kritika nor you, ${errors} merge errors."
     if [[ -z "{{ type }}" ]]; then
-        majors=$(gh pr list --author app/kornandon --label type/major --state open --json number --jq length)
+        majors=$(gh pr list --author app/renovate --label type/major --state open --json number --jq length)
         if (( majors > 0 )); then
             echo "Skipped ${majors} major updates; merge them with: just merge major"
         fi

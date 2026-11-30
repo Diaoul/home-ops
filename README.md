@@ -12,7 +12,7 @@ _...managed by Flux, Renovate and GitHub Actions!_ ⛵
 [![Talos](https://kromgo.diaoul.io/badges/talos_version)](https://talos.dev)&nbsp;&nbsp;
 [![Kubernetes](https://kromgo.diaoul.io/badges/kubernetes_version)](https://kubernetes.io)&nbsp;&nbsp;
 [![Flux](https://kromgo.diaoul.io/badges/flux_version)](https://fluxcd.io)&nbsp;&nbsp;
-[![Renovate](https://img.shields.io/github/actions/workflow/status/Diaoul/home-ops/renovate.yaml?branch=main&label=&logo=renovatebot&style=for-the-badge&color=blue)](https://github.com/Diaoul/home-ops/actions/workflows/renovate.yaml)
+![Renovate](https://img.shields.io/badge/enabled-blue?logo=renovatebot&style=for-the-badge)
 
 </div>
 

@@ -24,7 +24,7 @@
     {
       description: "Trusted GitHub Actions",
       matchManagers: ["github-actions"],
-      matchPackageNames: ["/^actions\\//", "/^renovatebot\\//"],
+      matchPackageNames: ["/^actions\\//"],
       minimumReleaseAge: "1 minute",
     },
   ],
