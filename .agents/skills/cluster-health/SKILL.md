@@ -130,8 +130,8 @@ usually points at a renamed or missing Service; `Accepted=False` usually a wrong
 
 - An old open PR is waiting on the user (one neither kritika nor the user approved, or a `sensitive`
   update). Report it with what the changelog says; don't merge.
-- A stale last successful run: GitHub skips hourly crons, so gaps of a few hours are normal.
-  Check `gh run list --workflow renovate.yaml` for failures.
+- Renovate runs as the Mend Renovate app: its run logs are in Mend's developer portal, not GitHub
+  Actions.
 - Dashboard `Errored` / `Repository problems` lines name the dependency or config to fix.
 
 ### kubernetes

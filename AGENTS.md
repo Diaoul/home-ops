@@ -14,7 +14,7 @@ any change.
 | Database | CloudNative-PG (PostgreSQL, HA) |
 | Secrets | SOPS + Age + PGP |
 | Helm charts | bjw-s/app-template (OCI) for nearly all apps |
-| Updates | Renovate (hourly GitHub Actions) |
+| Updates | Renovate (Mend Renovate app) |
 | Auth | Kanidm (kaniop); oauth2-proxy for ext-auth |
 
 Versions are deliberately absent: they go stale. Read the live value (`kubectl version`,
