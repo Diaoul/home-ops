@@ -5,6 +5,8 @@ kind: Kustomization
 resources:
   - ./autobrr.yaml
   - ./autobrr.sops.yaml
+  - ./bookorbit.yaml
+  - ./bookorbit.sops.yaml
   - ./hindsight.yaml
   - ./hindsight.sops.yaml
   - ./immich.yaml
