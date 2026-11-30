@@ -41,8 +41,8 @@ merge type="":
     set -euo pipefail
 
     if [[ -n "{{ type }}" ]]; then
-        if [[ ! "{{ type }}" =~ ^(digest|patch|minor|major)$ ]]; then
-            echo "Error: type must be one of: digest, patch, minor, major"
+        if [[ ! "{{ type }}" =~ ^(digest|patch|minor|major|pin|replacement|rollback)$ ]]; then
+            echo "Error: type must be one of: digest, patch, minor, major, pin, replacement, rollback"
             exit 1
         fi
         types=("{{ type }}")
@@ -70,6 +70,7 @@ merge type="":
             --author app/renovate \
             --label "type/${type}" \
             --state open \
+            --limit 200 \
             --json number,labels,reviewDecision,statusCheckRollup \
             --jq '.[] | [.number, (
                 if ([.labels[].name] | index("hold")) then "hold"
@@ -89,7 +90,7 @@ merge type="":
 
     echo "Merged ${merged}. Not merged: ${hold} on hold, ${failing} failing CI, ${pending} CI still running, ${unapproved} approved by neither kritika nor you, ${errors} merge errors."
     if [[ -z "{{ type }}" ]]; then
-        majors=$(gh pr list --author app/renovate --label type/major --state open --json number --jq length)
+        majors=$(gh pr list --author app/renovate --label type/major --state open --limit 200 --json number --jq length)
         if (( majors > 0 )); then
             echo "Skipped ${majors} major updates; merge them with: just merge major"
         fi
