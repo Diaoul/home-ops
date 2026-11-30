@@ -21,6 +21,8 @@
   color: "027fa0"
 - name: renovate/helm
   color: "027fa0"
+- name: renovate/talos
+  color: "027fa0"
 # Semantic Types
 - name: type/digest
   color: "ffeC19"
@@ -29,6 +31,12 @@
 - name: type/minor
   color: "ff9800"
 - name: type/major
+  color: "f6412d"
+- name: type/pin
+  color: "ffeC19"
+- name: type/replacement
+  color: "ff9800"
+- name: type/rollback
   color: "f6412d"
 # Uncategorized
 - name: community

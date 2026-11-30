@@ -18,11 +18,25 @@
       labels: ["type/digest"],
     },
     {
+      matchUpdateTypes: ["pin", "pinDigest"],
+      labels: ["type/pin"],
+    },
+    {
+      matchUpdateTypes: ["replacement"],
+      labels: ["type/replacement"],
+    },
+    {
+      matchUpdateTypes: ["rollback"],
+      labels: ["type/rollback"],
+    },
+    {
       matchDatasources: ["docker"],
+      matchFileNames: ["!**/ocirepository.yaml"],
       addLabels: ["renovate/container"],
     },
     {
-      matchDatasources: ["helm"],
+      // OCI charts come through the docker datasource.
+      matchFileNames: ["**/ocirepository.yaml"],
       addLabels: ["renovate/helm"],
     },
     {
