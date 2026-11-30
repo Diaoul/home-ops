@@ -3,13 +3,8 @@
 name: Approval
 
 on:
-  pull_request:
-    branches:
-      - main
-    types:
-      - opened
-      - reopened
-      - synchronize
+  # Reviews only: a failed run from when the pull request opened keeps blocking auto-merge after
+  # an approval passes, so a head nobody reviewed carries no check and the requirement stays pending.
   pull_request_review:
     types:
       - submitted

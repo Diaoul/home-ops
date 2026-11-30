@@ -83,7 +83,7 @@ merge type="":
                     | [$checks[] | select(.result | IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) | .name] as $failed
                     | if $failed == ["Approval"] then "unapproved"
                       elif $failed != [] then "failing"
-                      elif all($checks[]; .name != "Approval") then "pending"
+                      elif all($checks[]; .name != "Approval") then "unapproved"
                       elif any($checks[]; .status != "COMPLETED" or (.result | IN("PENDING", "EXPECTED", ""))) then "pending"
                       else "green" end
                 end)] | @tsv')
