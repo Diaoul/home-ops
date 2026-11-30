@@ -70,21 +70,19 @@ merge type="":
             --author app/renovate \
             --label "type/${type}" \
             --state open \
-            --json number,labels,statusCheckRollup \
+            --json number,labels,reviewDecision,statusCheckRollup \
             --jq '.[] | [.number, (
                 if ([.labels[].name] | index("hold")) then "hold"
-                # A check that reran, such as Hold on each label Renovate adds, counts by its latest run.
-                else [.statusCheckRollup[] | {
+                # A check that reran counts by its latest run.
+                else ([.statusCheckRollup[] | {
                         name: (.name // .context),
                         result: (.conclusion // .state // ""),
                         status: (.status // "COMPLETED"),
                         at: (.startedAt // .createdAt // "")
-                    }] | group_by(.name) | map(max_by(.at)) as $checks
-                    | [$checks[] | select(.result | IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) | .name] as $failed
-                    | if $failed == ["Approval"] then "unapproved"
-                      elif $failed != [] then "failing"
-                      elif all($checks[]; .name != "Approval") then "unapproved"
+                    }] | group_by(.name) | map(max_by(.at))) as $checks
+                    | if any($checks[]; .result | IN("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")) then "failing"
                       elif any($checks[]; .status != "COMPLETED" or (.result | IN("PENDING", "EXPECTED", ""))) then "pending"
+                      elif .reviewDecision != "APPROVED" then "unapproved"
                       else "green" end
                 end)] | @tsv')
     done
