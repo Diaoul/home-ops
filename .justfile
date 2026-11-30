@@ -29,6 +29,7 @@ validate:
     bash scripts/kubeconform.sh kubernetes
     bash scripts/sops-encrypted.sh
     bash scripts/renovate-sensitive.sh
+    zizmor --offline .github/workflows
     yamllint .
     yamlfmt -lint "**/*.yaml"
     flate test all --path kubernetes
