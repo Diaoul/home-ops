@@ -38,7 +38,17 @@ spec:
               - secretRef:
                   name: bookorbit
             probes:
-              liveness: &probes
+              # /api/v1/health fails while Postgres is down, and a restart cannot fix that.
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
                 enabled: true
                 custom: true
                 spec:
@@ -48,7 +58,6 @@ spec:
                   periodSeconds: 30
                   timeoutSeconds: 5
                   failureThreshold: 3
-              readiness: *probes
               startup:
                 enabled: true
                 custom: true
