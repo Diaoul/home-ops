@@ -31,10 +31,6 @@ spec:
               NODE_ENV: production
               PORT: &port 3000
               APP_URL: https://bookorbit.${DOMAIN}
-              HOME: /tmp
-              PUID: "568"
-              PGID: "568"
-              BOOKORBIT_FIX_PERMISSIONS: "false"
               LIBRARY_BROWSE_ROOT: /books
               # The Kanidm host resolves to the gateway's private IP, which the OIDC discovery SSRF guard refuses.
               OIDC_ALLOW_LOCAL_ISSUERS: "true"
