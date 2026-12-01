@@ -9,5 +9,4 @@ resources:
   - ./ciliumnetworkpolicy.yaml
   - ./kanidm.yaml
   - ./group.yaml
-  - ./person.yaml
   - ./secret.sops.yaml
