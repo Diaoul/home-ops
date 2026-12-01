@@ -38,12 +38,13 @@ spec:
               - secretRef:
                   name: bookorbit
             probes:
-              # /api/v1/health fails while Postgres is down, and a restart cannot fix that.
+              # /api/v1/health fails while Postgres is down, and a restart cannot fix that; / is the static client.
               liveness:
                 enabled: true
                 custom: true
                 spec:
-                  tcpSocket:
+                  httpGet:
+                    path: /
                     port: *port
                   periodSeconds: 30
                   timeoutSeconds: 5
