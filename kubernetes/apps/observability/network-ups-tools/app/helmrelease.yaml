@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: docker.io/instantlinux/nut-upsd
-              tag: 2.8.5-r1@sha256:a186d74a586ec4e10494270f6a52e26bb5e50663d2f8570865f5bd38273e096e
+              tag: 2.8.5-r1@sha256:5c381e37e764d48e74350a727cc27d4e9baee2b7eec1223e8a83bee05e4c9ee0
             # skip the entrypoint's upsmon primary, which could raise FSD
             command:
               - "/bin/sh"
