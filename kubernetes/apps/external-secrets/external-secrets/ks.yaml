@@ -35,6 +35,11 @@ spec:
     - apiVersion: external-secrets.io/v1
       kind: ClusterSecretStore
       name: bitwarden
+  healthCheckExprs:
+    - apiVersion: external-secrets.io/v1
+      kind: ClusterSecretStore
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+      failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')
   interval: 1h
   path: ./kubernetes/apps/external-secrets/external-secrets/stores
   prune: true
