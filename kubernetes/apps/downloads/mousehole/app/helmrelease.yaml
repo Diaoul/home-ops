@@ -65,7 +65,14 @@ spec:
       app:
         ports:
           http:
+            primary: true
             port: *port
+          metrics:
+            port: *port
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
     route:
       app:
         hostnames:
