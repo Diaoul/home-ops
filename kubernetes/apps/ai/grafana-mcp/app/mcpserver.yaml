@@ -1,0 +1,51 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: grafana-mcp
+spec:
+  alias: grafana
+  proxyRef: litellm
+  transport: http
+  authType: bearer_token
+  authTokenRef:
+    name: grafana-mcp
+    key: MCP_GRAFANA_SERVER_TOKEN
+  workload:
+    image: docker.io/grafana/mcp-grafana:2.5.0@sha256:fcdba8b0cbab05b26699f4d22747d44616da3e5258fb4d8a47342d73fdd95ebd
+    port: 8000
+    path: /mcp
+    # The image's entrypoint pins the SSE transport.
+    command:
+      - /app/mcp-grafana
+    args:
+      - --transport=streamable-http
+      - --address=0.0.0.0:8000
+      - --allowed-hosts=grafana-mcp.ai.svc.cluster.local:8000
+      - --disable-write
+      - --enable-write-tools=update_dashboard
+    env:
+      - name: GRAFANA_URL
+        value: http://grafana-service.observability.svc.cluster.local:3000
+      - name: TZ
+        value: Europe/Paris
+    envFrom:
+      - secretRef:
+          name: grafana-mcp
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 568
+      runAsGroup: 568
+      seccompProfile:
+        type: RuntimeDefault
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities: {drop: ["ALL"]}
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi

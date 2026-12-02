@@ -11,6 +11,7 @@ spec:
     - kubernetes
     - flux
     - github
+    - grafana
     - unifi
     - prometheus
     - victorialogs

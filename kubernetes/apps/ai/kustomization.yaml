@@ -12,6 +12,7 @@ resources:
   - ./cluster-mcp/ks.yaml
   - ./firecrawl/ks.yaml
   - ./github-mcp/ks.yaml
+  - ./grafana-mcp/ks.yaml
   - ./hermes/ks.yaml
   - ./hindsight/ks.yaml
   - ./observability-mcp/ks.yaml
