@@ -25,6 +25,7 @@ spec:
       - --allowed-hosts=grafana-mcp.ai.svc.cluster.local:8000
       - --disable-write
       - --enable-write-tools=update_dashboard
+      - --usage-stats=disabled
     env:
       - name: GRAFANA_URL
         value: http://grafana-service.observability.svc.cluster.local:3000
