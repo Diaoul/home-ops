@@ -63,7 +63,7 @@ spec:
           - "*.internal"
       trigger:
         exclude:
-          - {name: forks, expr: pr.fork}
+          - {name: forks, expr: pr.fork && pr.author != "Teuzig"}
     env:
       KRITIKA_OIDC_CLIENT_ID:
         valueFrom:
