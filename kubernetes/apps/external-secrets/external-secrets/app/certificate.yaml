@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/certificate_v1.json
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bitwarden-sdk-server-ca
+spec:
+  isCA: true
+  commonName: bitwarden-sdk-server-ca
+  duration: 87600h
+  secretName: bitwarden-sdk-server-ca
+  issuerRef:
+    name: selfsigned
+    kind: Issuer
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/certificate_v1.json
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bitwarden-sdk-server
+spec:
+  secretName: bitwarden-sdk-server
+  issuerRef:
+    name: bitwarden-sdk-server-ca
+    kind: Issuer
+  dnsNames:
+    - bitwarden-sdk-server
+    - bitwarden-sdk-server.external-secrets.svc
+    - bitwarden-sdk-server.external-secrets.svc.cluster.local
