@@ -28,3 +28,6 @@ spec:
   timeout: 5m
   wait: true
   targetNamespace: network
+  dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets

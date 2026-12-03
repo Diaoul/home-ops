@@ -27,6 +27,8 @@ metadata:
   name: kopiur-repository
 spec:
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: kopiur
     - name: miroir-config
       namespace: miroir-system
