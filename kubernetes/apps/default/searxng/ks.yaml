@@ -18,6 +18,8 @@ spec:
       failed: status.phase != 'ready'
       current: status.phase == 'ready'
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: dragonfly-operator
       namespace: database
   prune: true

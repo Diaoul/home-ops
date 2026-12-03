@@ -13,6 +13,8 @@ spec:
     name: flux-system
     namespace: flux-system
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: rook-ceph-cluster
       namespace: rook-ceph
     - name: kopiur-repository
