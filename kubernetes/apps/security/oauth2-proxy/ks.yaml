@@ -17,6 +17,8 @@ spec:
     namespace: flux-system
   wait: false
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: kanidm
   postBuild:
     substituteFrom:
