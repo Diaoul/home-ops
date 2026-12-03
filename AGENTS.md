@@ -103,7 +103,7 @@ an IP.
   `kubectl logs -l app=foo -n media`. A hook blocks `kubectl -n <ns> ...`.
 - Read state with `kubectl get`, `kubectl logs` or the Prometheus HTTP API; never exec into a
   pod for it.
-- Reach an app's API through its route (`https://<app>.${DOMAIN}`); port-forward only when it
+- Reach an app's API through its route (`https://<app>.diaoul.io`); port-forward only when it
   has no route or sits behind ext-auth.
 - Flux reconciles on push through a GitHub webhook: never tell the user to wait for it.
 

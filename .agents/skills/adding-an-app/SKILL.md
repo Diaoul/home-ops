@@ -48,9 +48,6 @@ spec:
     - name: cloudnative-pg-databases       # if using PostgreSQL
       namespace: database
   postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
     substitute:
       APP: <app>
       CAPACITY: 5Gi                        # if using persistence component
@@ -106,7 +103,7 @@ spec:
     route:
       app:
         hostnames:
-          - <app>.${DOMAIN}
+          - <app>.diaoul.io
         parentRefs:
           - name: envoy-internal           # or envoy-external
             namespace: network
@@ -156,7 +153,7 @@ spec:
     - name: envoy-internal          # or envoy-external
       namespace: network
   hostnames:
-    - <app>.${DOMAIN}
+    - <app>.diaoul.io
   rules:
     - backendRefs:
         - name: <service>
@@ -168,7 +165,7 @@ spec:
 To put an app behind a Kanidm login, add the `ext-auth` component in `ks.yaml`. It attaches
 a SecurityPolicy to every HTTPRoute labelled `app.kubernetes.io/instance: ${APP}` (app-template
 sets it on each route it renders) that sends each request to oauth2-proxy. Logins finish on
-`auth.${DOMAIN}` and return to the app, so nothing else changes, unless the app lives in a
+`auth.diaoul.io` and return to the app, so nothing else changes, unless the app lives in a
 namespace missing from `kubernetes/apps/security/oauth2-proxy/app/referencegrant.yaml`.
 
 To leave an app's API reachable without a login, and only when the app checks its own API
@@ -179,9 +176,7 @@ with that label. See `media/sonarr` for the pattern.
 ## Secrets
 
 A secret goes in `app/secret.sops.yaml`, named after the app; write it with the
-`creating-a-sops-secret` skill. `cluster-secrets` is injected into every Kustomization
-through `postBuild.substituteFrom`, so these are available as `${VAR}`: `${DOMAIN}`,
-`${CLOUDFLARE_TUNNEL_ID}`, `${EMAIL_ADDRESS_1}`.
+`creating-a-sops-secret` skill.
 
 ## Persistence (kopiur + PVC)
 
