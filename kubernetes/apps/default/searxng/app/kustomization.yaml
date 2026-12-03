@@ -5,7 +5,7 @@ kind: Kustomization
 resources:
   - ./helmrelease.yaml
   - ./ciliumnetworkpolicy.yaml
-  - ./secret.sops.yaml
+  - ./externalsecret.yaml
 configMapGenerator:
   - name: searxng-config
     files:
