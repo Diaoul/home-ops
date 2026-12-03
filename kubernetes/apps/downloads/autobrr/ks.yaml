@@ -13,6 +13,8 @@ spec:
     name: flux-system
     namespace: flux-system
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: cloudnative-pg-databases
       namespace: database
     - name: rook-ceph-cluster
