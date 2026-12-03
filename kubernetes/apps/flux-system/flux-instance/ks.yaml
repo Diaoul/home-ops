@@ -6,6 +6,8 @@ metadata:
   name: flux-instance
 spec:
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: flux-operator
       namespace: flux-system
   interval: 1h
