@@ -15,7 +15,7 @@ talos: talos-secret talos-apply talos-talosconfig talos-kubeconfig
 
 [doc('Bootstrap apps into the Talos cluster')]
 [group('bootstrap')]
-apps: apps-ready apps-namespaces apps-secrets apps-crds apps-helm
+apps: apps-ready apps-namespaces apps-secrets bitwarden-token apps-crds apps-helm
     just log info "Cluster is bootstrapped — Flux will start syncing the Git repository"
 
 [private]
@@ -77,6 +77,21 @@ apps-secrets:
             just log fatal "Failed to apply secret" resource "$name"
         fi
     done
+
+[doc('Set the Bitwarden access token External Secrets reads with')]
+[group('bootstrap')]
+[script]
+bitwarden-token:
+    token="$(gum input --password --header "Bitwarden machine account access token")"
+    [[ -n "$token" ]] || just log fatal "No token given"
+    if printf '%s' "$token" \
+            | kubectl create secret generic bitwarden-access-token --namespace external-secrets \
+                --from-file=token=/dev/stdin --dry-run=client -o yaml \
+            | kubectl apply --server-side --filename - >/dev/null; then
+        just log info "Secret applied" resource bitwarden-access-token
+    else
+        just log fatal "Failed to apply secret" resource bitwarden-access-token
+    fi
 
 [private]
 [script]
