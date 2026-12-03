@@ -9,7 +9,7 @@ metadata:
       conditions: ["[STATUS] == 404"]
 spec:
   hostnames:
-    - flux-webhook.${DOMAIN}
+    - flux-webhook.diaoul.io
   parentRefs:
     - name: envoy-external
       namespace: network

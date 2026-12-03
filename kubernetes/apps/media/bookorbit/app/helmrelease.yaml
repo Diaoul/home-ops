@@ -30,7 +30,7 @@ spec:
               TZ: Europe/Paris
               NODE_ENV: production
               PORT: &port 3000
-              APP_URL: https://bookorbit.${DOMAIN}
+              APP_URL: https://bookorbit.diaoul.io
               LIBRARY_BROWSE_ROOT: /books
               # The Kanidm host resolves to the gateway's private IP, which the OIDC discovery SSRF guard refuses.
               OIDC_ALLOW_LOCAL_ISSUERS: "true"
@@ -88,7 +88,7 @@ spec:
     route:
       app:
         hostnames:
-          - bookorbit.${DOMAIN}
+          - bookorbit.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

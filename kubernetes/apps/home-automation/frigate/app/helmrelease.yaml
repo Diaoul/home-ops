@@ -58,7 +58,7 @@ spec:
       app:
         enabled: true
         hostnames:
-          - frigate.${DOMAIN}
+          - frigate.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

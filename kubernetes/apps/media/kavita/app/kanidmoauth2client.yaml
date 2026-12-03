@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Kavita
-  origin: https://kavita.${DOMAIN}/
+  origin: https://kavita.diaoul.io/
   redirectUrl:
-    - https://kavita.${DOMAIN}/signin-oidc
+    - https://kavita.diaoul.io/signin-oidc
   scopeMap:
     - group: family
       scopes:

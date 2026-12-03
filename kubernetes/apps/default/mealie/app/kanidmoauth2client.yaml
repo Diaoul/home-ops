@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Mealie
-  origin: https://mealie.${DOMAIN}/
+  origin: https://mealie.diaoul.io/
   redirectUrl:
-    - https://mealie.${DOMAIN}/login
+    - https://mealie.diaoul.io/login
   scopeMap:
     - group: family
       scopes:

@@ -81,7 +81,7 @@ spec:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == 200"]
         hostnames:
-          - hass.${DOMAIN}
+          - hass.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network
@@ -91,7 +91,7 @@ spec:
                 port: *port
       code-server:
         hostnames:
-          - hass-code.${DOMAIN}
+          - hass-code.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

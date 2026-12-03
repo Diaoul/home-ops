@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: qui
-  origin: https://qui.${DOMAIN}/
+  origin: https://qui.diaoul.io/
   redirectUrl:
-    - https://qui.${DOMAIN}/api/auth/oidc/callback
+    - https://qui.diaoul.io/api/auth/oidc/callback
   scopeMap:
     - group: admins
       scopes:

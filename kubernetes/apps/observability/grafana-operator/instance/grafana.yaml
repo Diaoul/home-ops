@@ -26,9 +26,9 @@ spec:
       icon: signin
       scopes: openid profile email groups_name
       empty_scopes: "false"
-      auth_url: https://idm.${DOMAIN}/ui/oauth2
-      token_url: https://idm.${DOMAIN}/oauth2/token
-      api_url: https://idm.${DOMAIN}/oauth2/openid/grafana/userinfo
+      auth_url: https://idm.diaoul.io/ui/oauth2
+      token_url: https://idm.diaoul.io/oauth2/token
+      api_url: https://idm.diaoul.io/oauth2/openid/grafana/userinfo
       login_attribute_path: preferred_username
       groups_attribute_path: groups
       name_attribute_path: name
@@ -49,7 +49,7 @@ spec:
       angular_support_enabled: "true"
     server:
       enable_gzip: "true"
-      root_url: https://grafana.${DOMAIN}
+      root_url: https://grafana.diaoul.io
   deployment:
     spec:
       strategy:

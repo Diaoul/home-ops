@@ -13,11 +13,11 @@ spec:
     deploymentAnnotations:
       reloader.stakater.com/auto: "true"
     config:
-      webUrl: https://kritika.${DOMAIN}
+      webUrl: https://kritika.diaoul.io
       auth:
         oidc:
           name: Kanidm
-          issuer: https://idm.${DOMAIN}/oauth2/openid/kritika
+          issuer: https://idm.diaoul.io/oauth2/openid/kritika
           clientId: {env: KRITIKA_OIDC_CLIENT_ID}
           clientSecret: {env: KRITIKA_OIDC_CLIENT_SECRET}
           rolesClaim: kritika_role
@@ -107,7 +107,7 @@ spec:
         - name: envoy-external
           namespace: network
       hostnames:
-        - kritika.${DOMAIN}
+        - kritika.diaoul.io
     monitoring:
       dashboards:
         enabled: true

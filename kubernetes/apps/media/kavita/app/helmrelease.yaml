@@ -44,7 +44,7 @@ spec:
     route:
       app:
         hostnames:
-          - kavita.${DOMAIN}
+          - kavita.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

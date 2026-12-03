@@ -25,7 +25,7 @@ spec:
               repository: ghcr.io/miniflux/miniflux
               tag: 2.3.6-distroless@sha256:97d6c1b53be499b90293f4e0f1e1506ff2bce934fba959ace8df8569c061e087
             env:
-              BASE_URL: https://miniflux.${DOMAIN}
+              BASE_URL: https://miniflux.diaoul.io
               CREATE_ADMIN: "1"
               LOG_DATE_TIME: "1"
               METRICS_ALLOWED_NETWORKS: 10.42.0.0/16
@@ -34,10 +34,10 @@ spec:
               POLLING_FREQUENCY: "15"
               RUN_MIGRATIONS: "1"
               OAUTH2_USER_CREATION: "1"
-              OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://idm.${DOMAIN}/oauth2/openid/miniflux
+              OAUTH2_OIDC_DISCOVERY_ENDPOINT: https://idm.diaoul.io/oauth2/openid/miniflux
               OAUTH2_OIDC_PROVIDER_NAME: Kanidm
               OAUTH2_PROVIDER: oidc
-              OAUTH2_REDIRECT_URL: https://miniflux.${DOMAIN}/oauth2/oidc/callback
+              OAUTH2_REDIRECT_URL: https://miniflux.diaoul.io/oauth2/oidc/callback
               TZ: Europe/Paris
             envFrom:
               - secretRef:
@@ -84,7 +84,7 @@ spec:
     route:
       app:
         hostnames:
-          - miniflux.${DOMAIN}
+          - miniflux.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

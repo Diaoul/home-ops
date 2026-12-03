@@ -96,7 +96,7 @@ spec:
     route:
       dashboard:
         host:
-          name: rook.${DOMAIN}
+          name: rook.diaoul.io
           path: /
           pathType: PathPrefix
         parentRefs:

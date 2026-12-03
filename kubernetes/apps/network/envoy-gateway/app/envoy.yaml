@@ -50,7 +50,7 @@ kind: Gateway
 metadata:
   name: envoy-external
   annotations:
-    external-dns.kubernetes.io/target: external.${DOMAIN}
+    external-dns.kubernetes.io/target: external.diaoul.io
     gatus.home-operations.com/endpoint: |-
       client:
         dns-resolver: tcp://1.1.1.1:53
@@ -59,7 +59,7 @@ spec:
   gatewayClassName: envoy
   infrastructure:
     annotations:
-      external-dns.kubernetes.io/hostname: external.${DOMAIN}
+      external-dns.kubernetes.io/hostname: external.diaoul.io
       lbipam.cilium.io/ips: 10.44.0.1
   listeners:
     - name: http
@@ -77,7 +77,7 @@ spec:
       tls:
         certificateRefs:
           - kind: Secret
-            name: ${DOMAIN/./-}-tls
+            name: diaoul-io-tls
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gateway_v1.json
 apiVersion: gateway.networking.k8s.io/v1
@@ -85,7 +85,7 @@ kind: Gateway
 metadata:
   name: envoy-internal
   annotations:
-    external-dns.kubernetes.io/target: internal.${DOMAIN}
+    external-dns.kubernetes.io/target: internal.diaoul.io
     gatus.home-operations.com/endpoint: |-
       group: internal
       guarded: true
@@ -96,7 +96,7 @@ spec:
   gatewayClassName: envoy
   infrastructure:
     annotations:
-      external-dns.kubernetes.io/hostname: internal.${DOMAIN}
+      external-dns.kubernetes.io/hostname: internal.diaoul.io
       lbipam.cilium.io/ips: 10.44.0.2
   listeners:
     - name: http
@@ -114,7 +114,7 @@ spec:
       tls:
         certificateRefs:
           - kind: Secret
-            name: ${DOMAIN/./-}-tls
+            name: diaoul-io-tls
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backendtrafficpolicy_v1alpha1.json
 apiVersion: gateway.envoyproxy.io/v1alpha1

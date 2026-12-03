@@ -6,7 +6,7 @@ metadata:
   name: grafana
 spec:
   hostnames:
-    - grafana.${DOMAIN}
+    - grafana.diaoul.io
   parentRefs:
     - name: envoy-internal
       namespace: network

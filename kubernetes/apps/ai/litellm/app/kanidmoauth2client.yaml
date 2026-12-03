@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: LiteLLM
-  origin: https://litellm.${DOMAIN}/
+  origin: https://litellm.diaoul.io/
   redirectUrl:
-    - https://litellm.${DOMAIN}/sso/callback
+    - https://litellm.diaoul.io/sso/callback
   scopeMap:
     - group: admins
       scopes:

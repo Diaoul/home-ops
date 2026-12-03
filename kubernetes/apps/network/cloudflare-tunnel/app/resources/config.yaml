@@ -1,11 +1,11 @@
 ---
 ingress:
-  - hostname: ${DOMAIN}
+  - hostname: diaoul.io
     originRequest:
-      originServerName: ${DOMAIN}
+      originServerName: diaoul.io
     service: &svc https://envoy-external.network.svc.cluster.local
-  - hostname: "*.${DOMAIN}"
+  - hostname: "*.diaoul.io"
     originRequest:
-      originServerName: external.${DOMAIN}
+      originServerName: external.diaoul.io
     service: *svc
   - service: http_status:404

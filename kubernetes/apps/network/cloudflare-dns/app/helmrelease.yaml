@@ -32,7 +32,7 @@ spec:
     txtPrefix: k8s.
     txtOwnerId: default
     domainFilters:
-      - "${DOMAIN}"
+      - diaoul.io
     serviceMonitor:
       enabled: true
     podAnnotations:

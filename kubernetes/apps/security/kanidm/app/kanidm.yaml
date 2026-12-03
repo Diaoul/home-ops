@@ -5,7 +5,7 @@ kind: Kanidm
 metadata:
   name: kanidm
 spec:
-  domain: idm.${DOMAIN}
+  domain: idm.diaoul.io
   image: kanidm/server:1.12.2@sha256:555618fc71aa5cbbacf0041136f8a5430615ee215d677386594726abcc18dbf0
   disableUpgradeChecks: true
   replicaGroups:
@@ -51,7 +51,7 @@ spec:
   mailSender:
     image: kanidm/tools:1.12.2@sha256:75e07135412999b9517e61dd1c72328369cc1936299b91018b09d4f4066664f3
     relay: smtp://smtp.milkyway:25
-    fromAddress: admin@${DOMAIN}
+    fromAddress: admin@diaoul.io
     smtpCaBundleRef:
       name: milkyway-ca
       key: ca.crt
@@ -64,7 +64,7 @@ spec:
   gateway:
     annotations:
       gatus.home-operations.com/endpoint: |-
-        url: https://idm.${DOMAIN}/status
+        url: https://idm.diaoul.io/status
     parentRefs:
       - name: envoy-external
         namespace: network

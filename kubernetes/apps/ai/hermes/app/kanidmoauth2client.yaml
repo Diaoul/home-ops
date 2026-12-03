@@ -9,11 +9,11 @@ spec:
     name: kanidm
     namespace: security
   displayname: Hermes
-  origin: https://hermes.${DOMAIN}/
+  origin: https://hermes.diaoul.io/
   redirectUrl:
-    - https://hermes.${DOMAIN}/api/auth/oidc/callback
-    - https://hermes.${DOMAIN}/auth/callback
-    - https://hermes-dash.${DOMAIN}/auth/callback
+    - https://hermes.diaoul.io/api/auth/oidc/callback
+    - https://hermes.diaoul.io/auth/callback
+    - https://hermes-dash.diaoul.io/auth/callback
   # Every account admitted gets a shell in the pod.
   scopeMap:
     - group: admins

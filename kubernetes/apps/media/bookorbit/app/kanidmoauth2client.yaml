@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: BookOrbit
-  origin: https://bookorbit.${DOMAIN}/
+  origin: https://bookorbit.diaoul.io/
   redirectUrl:
-    - https://bookorbit.${DOMAIN}/oauth2-callback
+    - https://bookorbit.diaoul.io/oauth2-callback
     - bookorbit://oauth2-callback
   scopeMap:
     - group: family

@@ -77,9 +77,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://maintainerr.${DOMAIN}/api/health/ready
+            url: https://maintainerr.diaoul.io/api/health/ready
         hostnames:
-          - maintainerr.${DOMAIN}
+          - maintainerr.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

@@ -6,7 +6,6 @@ metadata:
   name: letsencrypt-production
 spec:
   acme:
-    email: ${EMAIL_ADDRESS_1}
     server: https://acme-v02.api.letsencrypt.org/directory
     privateKeySecretRef:
       name: letsencrypt-production
@@ -18,4 +17,4 @@ spec:
               key: api-token
         selector:
           dnsZones:
-            - "${DOMAIN}"
+            - diaoul.io

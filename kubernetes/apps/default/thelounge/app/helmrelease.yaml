@@ -52,7 +52,7 @@ spec:
     route:
       app:
         hostnames:
-          - thelounge.${DOMAIN}
+          - thelounge.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

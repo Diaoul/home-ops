@@ -69,9 +69,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://bazarr.${DOMAIN}/api/system/ping
+            url: https://bazarr.diaoul.io/api/system/ping
         hostnames: &hostnames
-          - bazarr.${DOMAIN}
+          - bazarr.diaoul.io
         parentRefs: &parentRefs
           - name: envoy-external
             namespace: network

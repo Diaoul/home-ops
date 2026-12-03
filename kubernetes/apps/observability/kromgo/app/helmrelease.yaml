@@ -96,7 +96,7 @@ spec:
         - name: envoy-external
           namespace: network
       hostnames:
-        - kromgo.${DOMAIN}
+        - kromgo.diaoul.io
     resources:
       requests:
         cpu: 10m

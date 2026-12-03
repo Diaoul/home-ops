@@ -32,7 +32,7 @@ spec:
                 {{ .Release.Name }}.{{ .Release.Namespace }}.svc,
                 {{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster,
                 {{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local,
-                sabnzbd.${DOMAIN}
+                sabnzbd.diaoul.io
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -65,9 +65,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://sabnzbd.${DOMAIN}/api?mode=version
+            url: https://sabnzbd.diaoul.io/api?mode=version
         hostnames: &hostnames
-          - sabnzbd.${DOMAIN}
+          - sabnzbd.diaoul.io
         parentRefs: &parentRefs
           - name: envoy-external
             namespace: network

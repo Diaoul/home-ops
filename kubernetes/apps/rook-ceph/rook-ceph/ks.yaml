@@ -47,9 +47,6 @@ spec:
   postBuild:
     substitute:
       APP: rook-ceph-cluster
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
   prune: true
   retryInterval: 2m
   sourceRef:

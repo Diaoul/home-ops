@@ -24,12 +24,12 @@ spec:
         port: 53
         plugins:
           - name: k8s_gateway
-            parameters: ${DOMAIN}
+            parameters: diaoul.io
             configBlock: |-
               apex k8s-gateway.network
               ttl 300
               resources HTTPRoute Service
-              fallthrough andromeda.${DOMAIN} sunflower.${DOMAIN}
+              fallthrough andromeda.diaoul.io sunflower.diaoul.io
           - name: log
           - name: errors
           - name: health
@@ -44,19 +44,19 @@ spec:
           - name: reload
           - name: loadbalance
           - name: file
-            parameters: /etc/coredns/sunflower.${DOMAIN}.db sunflower.${DOMAIN}
+            parameters: /etc/coredns/sunflower.diaoul.io.db sunflower.diaoul.io
           - name: file
-            parameters: /etc/coredns/andromeda.${DOMAIN}.db andromeda.${DOMAIN}
+            parameters: /etc/coredns/andromeda.diaoul.io.db andromeda.diaoul.io
     zoneFiles:
-      - filename: sunflower.${DOMAIN}.db
+      - filename: sunflower.diaoul.io.db
         contents: |
-          sunflower.${DOMAIN}.   IN SOA k8s-gateway.sunflower.${DOMAIN}. admin.sunflower.${DOMAIN}. 2023120101 7200 3600 1209600 300
-          sunflower.${DOMAIN}.   IN NS  k8s-gateway.sunflower.${DOMAIN}.
-          sunflower.${DOMAIN}.   IN CNAME papouf.synology.me.
-          *.sunflower.${DOMAIN}. IN CNAME papouf.synology.me.
-      - filename: andromeda.${DOMAIN}.db
+          sunflower.diaoul.io.   IN SOA k8s-gateway.sunflower.diaoul.io. admin.sunflower.diaoul.io. 2023120101 7200 3600 1209600 300
+          sunflower.diaoul.io.   IN NS  k8s-gateway.sunflower.diaoul.io.
+          sunflower.diaoul.io.   IN CNAME papouf.synology.me.
+          *.sunflower.diaoul.io. IN CNAME papouf.synology.me.
+      - filename: andromeda.diaoul.io.db
         contents: |-
-          andromeda.${DOMAIN}.   IN SOA k8s-gateway.andromeda.${DOMAIN}. admin.andromeda.${DOMAIN}. 2023120101 7200 3600 1209600 300
-          andromeda.${DOMAIN}.   IN NS  k8s-gateway.andromeda.${DOMAIN}.
-          andromeda.${DOMAIN}.   IN CNAME pretongirl.synology.me.
-          *.andromeda.${DOMAIN}. IN CNAME pretongirl.synology.me.
+          andromeda.diaoul.io.   IN SOA k8s-gateway.andromeda.diaoul.io. admin.andromeda.diaoul.io. 2023120101 7200 3600 1209600 300
+          andromeda.diaoul.io.   IN NS  k8s-gateway.andromeda.diaoul.io.
+          andromeda.diaoul.io.   IN CNAME pretongirl.synology.me.
+          *.andromeda.diaoul.io. IN CNAME pretongirl.synology.me.

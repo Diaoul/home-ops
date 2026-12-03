@@ -7,4 +7,3 @@ resources:
   - ./alerts
   - ./ca
   - ./repos
-  - ./sops

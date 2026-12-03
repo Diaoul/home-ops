@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: autobrr
-  origin: https://autobrr.${DOMAIN}/
+  origin: https://autobrr.diaoul.io/
   redirectUrl:
-    - https://autobrr.${DOMAIN}/api/auth/oidc/callback
+    - https://autobrr.diaoul.io/api/auth/oidc/callback
   scopeMap:
     - group: admins
       scopes:

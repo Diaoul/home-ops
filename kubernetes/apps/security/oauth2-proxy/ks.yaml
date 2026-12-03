@@ -20,7 +20,3 @@ spec:
     - name: external-secrets-stores
       namespace: external-secrets
     - name: kanidm
-  postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret

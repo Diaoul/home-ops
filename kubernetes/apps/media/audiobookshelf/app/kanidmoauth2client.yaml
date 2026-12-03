@@ -9,10 +9,10 @@ spec:
     name: kanidm
     namespace: security
   displayname: Audiobookshelf
-  origin: https://audiobookshelf.${DOMAIN}/
+  origin: https://audiobookshelf.diaoul.io/
   redirectUrl:
-    - https://audiobookshelf.${DOMAIN}/auth/openid/callback
-    - https://audiobookshelf.${DOMAIN}/auth/openid/mobile-redirect
+    - https://audiobookshelf.diaoul.io/auth/openid/callback
+    - https://audiobookshelf.diaoul.io/auth/openid/mobile-redirect
     - audiobookshelf://oauth
   scopeMap:
     - group: family

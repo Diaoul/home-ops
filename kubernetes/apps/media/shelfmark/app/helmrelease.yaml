@@ -29,7 +29,7 @@ spec:
             env:
               TZ: Europe/Paris
               AUTH_METHOD: oidc
-              OIDC_DISCOVERY_URL: https://idm.${DOMAIN}/oauth2/openid/shelfmark/.well-known/openid-configuration
+              OIDC_DISCOVERY_URL: https://idm.diaoul.io/oauth2/openid/shelfmark/.well-known/openid-configuration
               OIDC_SCOPES: openid,email,profile,groups_name
               OIDC_ADMIN_GROUP: admins
               OIDC_AUTO_PROVISION: "true"
@@ -95,7 +95,7 @@ spec:
     route:
       app:
         hostnames:
-          - shelfmark.${DOMAIN}
+          - shelfmark.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

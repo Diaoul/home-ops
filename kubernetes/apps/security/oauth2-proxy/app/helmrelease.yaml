@@ -29,7 +29,7 @@ spec:
               OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
               OAUTH2_PROXY_PROVIDER: oidc
               OAUTH2_PROXY_PROVIDER_DISPLAY_NAME: Kanidm
-              OAUTH2_PROXY_OIDC_ISSUER_URL: https://idm.${DOMAIN}/oauth2/openid/oauth2-proxy
+              OAUTH2_PROXY_OIDC_ISSUER_URL: https://idm.diaoul.io/oauth2/openid/oauth2-proxy
               OAUTH2_PROXY_CLIENT_ID:
                 valueFrom:
                   secretKeyRef:
@@ -41,7 +41,7 @@ spec:
                     name: oauth2-proxy-kanidm-oauth2-credentials
                     key: CLIENT_SECRET
               OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
-              OAUTH2_PROXY_REDIRECT_URL: https://auth.${DOMAIN}/oauth2/callback
+              OAUTH2_PROXY_REDIRECT_URL: https://auth.diaoul.io/oauth2/callback
               OAUTH2_PROXY_SCOPE: openid profile email groups
               OAUTH2_PROXY_EMAIL_DOMAINS: "*"
               # Envoy ext-authz allows only a 200; anything else (the login redirect) goes back to the client.
@@ -50,8 +50,8 @@ spec:
               OAUTH2_PROXY_TRUSTED_PROXY_IPS: 10.42.0.0/16
               OAUTH2_PROXY_REAL_CLIENT_IP_HEADER: X-Forwarded-For
               OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: true
-              OAUTH2_PROXY_COOKIE_DOMAINS: .${DOMAIN}
-              OAUTH2_PROXY_WHITELIST_DOMAINS: .${DOMAIN}
+              OAUTH2_PROXY_COOKIE_DOMAINS: .diaoul.io
+              OAUTH2_PROXY_WHITELIST_DOMAINS: .diaoul.io
               OAUTH2_PROXY_COOKIE_SECURE: true
               OAUTH2_PROXY_COOKIE_SAMESITE: lax
               OAUTH2_PROXY_COOKIE_EXPIRE: 24h
@@ -100,9 +100,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://auth.${DOMAIN}/ping
+            url: https://auth.diaoul.io/ping
         hostnames:
-          - auth.${DOMAIN}
+          - auth.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network
@@ -117,7 +117,7 @@ spec:
                 requestHeaderModifier:
                   set:
                     - name: X-Auth-Request-Redirect
-                      value: https://idm.${DOMAIN}/
+                      value: https://idm.diaoul.io/
             matches:
               - path:
                   type: Exact

@@ -28,7 +28,7 @@ spec:
               tag: 2026.12.3-44427d4a8@sha256:86536739a79dcc0dfd2d5be129b241333ed0a3134cf393959957ab4f3b3c065d
             env:
               TZ: Europe/Paris
-              SEARXNG_BASE_URL: https://search.${DOMAIN}
+              SEARXNG_BASE_URL: https://search.diaoul.io
               SEARXNG_PORT: &httpPort 8080
               SEARXNG_VALKEY_URL: redis://searxng-dragonfly.default.svc.cluster.local:6379
             envFrom:
@@ -72,7 +72,7 @@ spec:
     route:
       app:
         hostnames:
-          - search.${DOMAIN}
+          - search.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

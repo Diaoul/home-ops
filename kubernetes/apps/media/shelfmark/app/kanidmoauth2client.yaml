@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Shelfmark
-  origin: https://shelfmark.${DOMAIN}/
+  origin: https://shelfmark.diaoul.io/
   redirectUrl:
-    - https://shelfmark.${DOMAIN}/api/auth/oidc/callback
+    - https://shelfmark.diaoul.io/api/auth/oidc/callback
   scopeMap:
     - group: family
       scopes:

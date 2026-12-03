@@ -8,9 +8,9 @@ spec:
   kanidmRef:
     name: kanidm
   displayname: oauth2-proxy
-  origin: https://auth.${DOMAIN}/
+  origin: https://auth.diaoul.io/
   redirectUrl:
-    - https://auth.${DOMAIN}/oauth2/callback
+    - https://auth.diaoul.io/oauth2/callback
   scopeMap:
     - group: family
       scopes:

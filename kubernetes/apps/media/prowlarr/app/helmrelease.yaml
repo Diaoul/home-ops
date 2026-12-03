@@ -65,9 +65,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://prowlarr.${DOMAIN}/ping
+            url: https://prowlarr.diaoul.io/ping
         hostnames: &hostnames
-          - prowlarr.${DOMAIN}
+          - prowlarr.diaoul.io
         parentRefs: &parentRefs
           - name: envoy-external
             namespace: network

@@ -6,7 +6,7 @@ metadata:
   name: singularity
 spec:
   hostnames:
-    - singularity.${DOMAIN}
+    - singularity.diaoul.io
   parentRefs:
     - name: envoy-external
       namespace: network

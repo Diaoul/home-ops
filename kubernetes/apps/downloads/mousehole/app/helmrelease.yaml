@@ -36,9 +36,9 @@ spec:
               TZ: Europe/Paris
               MOUSEHOLE_STATE_DIR_PATH: /config
               MOUSEHOLE_INSECURE_ALLOW_NO_AUTH: "true"
-              MOUSEHOLE_ALLOWED_HOSTS: mousehole.${DOMAIN}
+              MOUSEHOLE_ALLOWED_HOSTS: mousehole.diaoul.io
               # TLS ends at Envoy, so same-origin would expect http://
-              MOUSEHOLE_ALLOWED_ORIGINS: https://mousehole.${DOMAIN}
+              MOUSEHOLE_ALLOWED_ORIGINS: https://mousehole.diaoul.io
             probes:
               liveness: &probes
                 enabled: true
@@ -73,7 +73,7 @@ spec:
     route:
       app:
         hostnames:
-          - mousehole.${DOMAIN}
+          - mousehole.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

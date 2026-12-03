@@ -6,7 +6,7 @@ metadata:
   name: kanidm
 spec:
   dnsNames:
-    - idm.${DOMAIN}
+    - idm.diaoul.io
   issuerRef:
     kind: ClusterIssuer
     name: letsencrypt-production

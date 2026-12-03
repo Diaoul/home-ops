@@ -66,7 +66,7 @@ spec:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == 200"]
         hostnames:
-          - echo.${DOMAIN}
+          - echo.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

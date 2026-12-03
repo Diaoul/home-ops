@@ -16,9 +16,6 @@ spec:
   interval: 1h
   path: ./kubernetes/apps/downloads/qui/app
   postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
     substitute:
       APP: qui
       CAPACITY: 2Gi

@@ -20,14 +20,14 @@ spec:
         main:
           enabled: true
           hostnames:
-            - alertmanager.${DOMAIN}
+            - alertmanager.diaoul.io
           parentRefs:
             - name: envoy-internal
               namespace: network
       alertmanagerSpec:
         alertmanagerConfiguration:
           name: alertmanager
-        externalUrl: https://alertmanager.${DOMAIN}
+        externalUrl: https://alertmanager.diaoul.io
         storage:
           volumeClaimTemplate:
             spec:
@@ -46,12 +46,12 @@ spec:
         main:
           enabled: true
           hostnames:
-            - prometheus.${DOMAIN}
+            - prometheus.diaoul.io
           parentRefs:
             - name: envoy-internal
               namespace: network
       prometheusSpec:
-        externalUrl: https://prometheus.${DOMAIN}
+        externalUrl: https://prometheus.diaoul.io
         podMonitorSelectorNilUsesHelmValues: false
         probeSelectorNilUsesHelmValues: false
         ruleSelectorNilUsesHelmValues: false

@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Jellyfin
-  origin: https://jellyfin.${DOMAIN}/
+  origin: https://jellyfin.diaoul.io/
   redirectUrl:
-    - https://jellyfin.${DOMAIN}/sso/OID/redirect/kanidm
+    - https://jellyfin.diaoul.io/sso/OID/redirect/kanidm
   scopeMap:
     - group: family
       scopes:

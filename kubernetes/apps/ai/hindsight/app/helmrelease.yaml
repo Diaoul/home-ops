@@ -144,7 +144,7 @@ spec:
     route:
       app:
         hostnames:
-          - hindsight.${DOMAIN}
+          - hindsight.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

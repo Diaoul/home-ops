@@ -50,7 +50,3 @@ spec:
     - name: kaniop
     - name: rook-ceph-cluster
       namespace: rook-ceph
-  postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret

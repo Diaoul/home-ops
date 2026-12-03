@@ -107,7 +107,7 @@ spec:
     route:
       app:
         hostnames:
-          - qb.${DOMAIN}
+          - qb.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -117,7 +117,7 @@ spec:
                 port: *port
       qbop:
         hostnames:
-          - qbop.${DOMAIN}
+          - qbop.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

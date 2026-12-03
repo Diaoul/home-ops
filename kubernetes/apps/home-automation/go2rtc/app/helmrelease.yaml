@@ -53,7 +53,7 @@ spec:
       app:
         type: LoadBalancer
         annotations:
-          coredns.io/hostname: go2rtc.${DOMAIN}
+          coredns.io/hostname: go2rtc.diaoul.io
           lbipam.cilium.io/ips: 10.44.0.24
         ports:
           http:
@@ -71,7 +71,7 @@ spec:
       app:
         enabled: true
         hostnames:
-          - go2rtc.${DOMAIN}
+          - go2rtc.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

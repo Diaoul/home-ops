@@ -26,7 +26,7 @@ spec:
       route:
         enabled: true
         hostnames:
-          - victoria-logs.${DOMAIN}
+          - victoria-logs.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

@@ -9,7 +9,7 @@ spec:
   path: ./kubernetes/apps/network/cloudflare-tunnel/app
   postBuild:
     substituteFrom:
-      - name: cluster-secrets
+      - name: cloudflare-tunnel-id
         kind: Secret
   prune: true
   retryInterval: 2m
@@ -21,5 +21,6 @@ spec:
   wait: false
   targetNamespace: network
   dependsOn:
+    - name: cloudflare-dns
     - name: external-secrets-stores
       namespace: external-secrets

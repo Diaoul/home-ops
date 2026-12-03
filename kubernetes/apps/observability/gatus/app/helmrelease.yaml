@@ -31,7 +31,7 @@ spec:
       annotations:
         gatus.home-operations.com/enabled: "false"
       hostnames:
-        - status.${DOMAIN}
+        - status.diaoul.io
       parentRefs:
         - name: envoy-external
           namespace: network

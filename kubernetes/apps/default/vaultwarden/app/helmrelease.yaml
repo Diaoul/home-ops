@@ -27,13 +27,13 @@ spec:
               repository: vaultwarden/server
               tag: 1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f
             env:
-              DOMAIN: https://vaultwarden.${DOMAIN}
+              DOMAIN: https://vaultwarden.diaoul.io
               TZ: Europe/Paris
               SIGNUPS_ALLOWED: false
               WEBSOCKET_ENABLED: true
               SMTP_HOST: 10.0.3.1
               SMTP_PORT: 25
-              SMTP_FROM: admin@${DOMAIN}
+              SMTP_FROM: admin@diaoul.io
               SMTP_SECURITY: "off"
             envFrom:
               - secretRef:
@@ -56,7 +56,7 @@ spec:
     route:
       app:
         hostnames:
-          - vaultwarden.${DOMAIN}
+          - vaultwarden.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network
@@ -64,7 +64,7 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "false"
         hostnames:
-          - vaultwarden.${DOMAIN}
+          - vaultwarden.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

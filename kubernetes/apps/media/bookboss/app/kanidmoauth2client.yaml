@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: BookBoss
-  origin: https://bookboss.${DOMAIN}/
+  origin: https://bookboss.diaoul.io/
   redirectUrl:
-    - https://bookboss.${DOMAIN}/auth/oidc/callback
+    - https://bookboss.diaoul.io/auth/oidc/callback
   scopeMap:
     - group: family
       scopes:

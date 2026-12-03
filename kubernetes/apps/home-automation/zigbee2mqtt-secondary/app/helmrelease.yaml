@@ -34,7 +34,7 @@ spec:
               ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER: zstack
               ZIGBEE2MQTT_CONFIG_ADVANCED_TRANSMIT_POWER: 20
               # mqtt
-              ZIGBEE2MQTT_CONFIG_MQTT_SERVER: mqtt://mqtt.${DOMAIN}:1883
+              ZIGBEE2MQTT_CONFIG_MQTT_SERVER: mqtt://mqtt.diaoul.io:1883
               ZIGBEE2MQTT_CONFIG_MQTT_BASE_TOPIC: zigbee2mqtt-secondary
               ZIGBEE2MQTT_CONFIG_MQTT_VERSION: 5
               ZIGBEE2MQTT_CONFIG_ADVANCED_LAST_SEEN: ISO_8601
@@ -42,7 +42,7 @@ spec:
               ZIGBEE2MQTT_CONFIG_ADVANCED_CHANNEL: 25
               # frontend
               ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED: true
-              ZIGBEE2MQTT_CONFIG_FRONTEND_URL: https://zigbee2mqtt-secondary.${DOMAIN}
+              ZIGBEE2MQTT_CONFIG_FRONTEND_URL: https://zigbee2mqtt-secondary.diaoul.io
               # devices and groups
               ZIGBEE2MQTT_CONFIG_DEVICES: devices.yaml
               ZIGBEE2MQTT_CONFIG_GROUPS: groups.yaml
@@ -94,7 +94,7 @@ spec:
     route:
       app:
         hostnames:
-          - zigbee2mqtt-secondary.${DOMAIN}
+          - zigbee2mqtt-secondary.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

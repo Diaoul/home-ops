@@ -16,7 +16,7 @@ spec:
       - name: TZ
         value: Europe/Paris
       - name: HOMEASSISTANT_URL
-        value: https://hass.${DOMAIN}
+        value: https://hass.diaoul.io
       - name: HOMEASSISTANT_TOKEN
         valueFrom:
           secretKeyRef:

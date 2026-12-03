@@ -29,11 +29,11 @@ spec:
             env:
               TZ: Europe/Paris
               BOOKBOSS__DATABASE__DATABASE_URL: sqlite:///data/bookboss.db?mode=rwc
-              BOOKBOSS__FRONTEND__BASE_URL: https://bookboss.${DOMAIN}
+              BOOKBOSS__FRONTEND__BASE_URL: https://bookboss.diaoul.io
               BOOKBOSS__FRONTEND__LISTEN_PORT: &port 8080
               BOOKBOSS__LIBRARY__LIBRARY_PATH: /library/books
               BOOKBOSS__IMPORT__BOOKDROP_PATH: /library/bookdrop
-              BOOKBOSS__OIDC__DISCOVERY_URL: https://idm.${DOMAIN}/oauth2/openid/bookboss/.well-known/openid-configuration
+              BOOKBOSS__OIDC__DISCOVERY_URL: https://idm.diaoul.io/oauth2/openid/bookboss/.well-known/openid-configuration
               BOOKBOSS__OIDC__BUTTON_LABEL: Sign in with Kanidm
             envFrom:
               - secretRef:
@@ -80,7 +80,7 @@ spec:
     route:
       app:
         hostnames:
-          - bookboss.${DOMAIN}
+          - bookboss.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

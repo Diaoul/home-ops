@@ -58,7 +58,7 @@ spec:
       route:
         enabled: true
         hostnames:
-          - victoria-metrics.${DOMAIN}
+          - victoria-metrics.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

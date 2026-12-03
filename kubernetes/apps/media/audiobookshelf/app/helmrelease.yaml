@@ -61,7 +61,7 @@ spec:
     route:
       app:
         hostnames:
-          - audiobookshelf.${DOMAIN}
+          - audiobookshelf.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

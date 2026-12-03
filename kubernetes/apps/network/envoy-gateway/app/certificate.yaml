@@ -3,13 +3,13 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: ${DOMAIN/./-}
+  name: diaoul-io
 spec:
-  secretName: ${DOMAIN/./-}-tls
+  secretName: diaoul-io-tls
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer
-  commonName: ${DOMAIN}
+  commonName: diaoul.io
   dnsNames:
-    - "${DOMAIN}"
-    - "*.${DOMAIN}"
+    - diaoul.io
+    - "*.diaoul.io"

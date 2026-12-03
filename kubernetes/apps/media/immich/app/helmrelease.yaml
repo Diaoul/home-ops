@@ -150,9 +150,9 @@ spec:
       app:
         annotations:
           gatus.home-operations.com/endpoint: |-
-            url: https://immich.${DOMAIN}/api/server/ping
+            url: https://immich.diaoul.io/api/server/ping
         hostnames:
-          - immich.${DOMAIN}
+          - immich.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network

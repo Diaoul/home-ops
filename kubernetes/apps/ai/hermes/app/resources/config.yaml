@@ -4,9 +4,9 @@ dashboard:
     provider: self-hosted
     self_hosted:
       client_id: hermes
-      issuer: https://idm.${DOMAIN}/oauth2/openid/hermes
+      issuer: https://idm.diaoul.io/oauth2/openid/hermes
       scopes: openid profile email
-  public_url: https://hermes-dash.${DOMAIN}
+  public_url: https://hermes-dash.diaoul.io
 
 providers:
   litellm:
@@ -40,4 +40,4 @@ webapp:
   enabled: true
   host: 0.0.0.0
   port: 9120
-  public_url: https://hermes.${DOMAIN}
+  public_url: https://hermes.diaoul.io

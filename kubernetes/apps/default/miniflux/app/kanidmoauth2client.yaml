@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Miniflux
-  origin: https://miniflux.${DOMAIN}/
+  origin: https://miniflux.diaoul.io/
   redirectUrl:
-    - https://miniflux.${DOMAIN}/oauth2/oidc/callback
+    - https://miniflux.diaoul.io/oauth2/oidc/callback
   scopeMap:
     - group: family
       scopes:

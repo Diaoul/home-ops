@@ -70,7 +70,7 @@ spec:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == 200"]
         hostnames:
-          - seerr.${DOMAIN}
+          - seerr.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

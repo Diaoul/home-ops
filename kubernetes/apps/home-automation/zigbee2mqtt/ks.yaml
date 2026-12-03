@@ -27,9 +27,6 @@ spec:
   retryInterval: 1m
   timeout: 5m
   postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
     substitute:
       APP: zigbee2mqtt
       CAPACITY: 500Mi

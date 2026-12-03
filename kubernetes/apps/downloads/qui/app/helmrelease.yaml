@@ -28,8 +28,8 @@ spec:
               tag: v1.37.0@sha256:73e662791712a01dd1f7565b21792a406e3478f7257937e9e0bb110614cc4075
             env:
               QUI__OIDC_ENABLED: true
-              QUI__OIDC_ISSUER: https://idm.${DOMAIN}/oauth2/openid/qui
-              QUI__OIDC_REDIRECT_URL: https://qui.${DOMAIN}/api/auth/oidc/callback
+              QUI__OIDC_ISSUER: https://idm.diaoul.io/oauth2/openid/qui
+              QUI__OIDC_REDIRECT_URL: https://qui.diaoul.io/api/auth/oidc/callback
               QUI__OIDC_DISABLE_BUILT_IN_LOGIN: true
               TZ: Europe/Paris
             envFrom:
@@ -66,7 +66,7 @@ spec:
     route:
       app:
         hostnames:
-          - qui.${DOMAIN}
+          - qui.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

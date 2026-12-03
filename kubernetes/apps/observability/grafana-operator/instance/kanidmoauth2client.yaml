@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: Grafana
-  origin: https://grafana.${DOMAIN}/
+  origin: https://grafana.diaoul.io/
   redirectUrl:
-    - https://grafana.${DOMAIN}/login/generic_oauth
+    - https://grafana.diaoul.io/login/generic_oauth
   scopeMap:
     - group: family
       scopes:

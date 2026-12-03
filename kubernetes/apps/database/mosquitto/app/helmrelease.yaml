@@ -39,7 +39,7 @@ spec:
       app:
         type: LoadBalancer
         annotations:
-          coredns.io/hostname: mqtt.${DOMAIN}
+          coredns.io/hostname: mqtt.diaoul.io
           gatus.home-operations.com/endpoint: |-
             group: services
           lbipam.cilium.io/ips: 10.44.0.16

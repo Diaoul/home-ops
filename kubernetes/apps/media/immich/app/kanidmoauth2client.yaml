@@ -9,12 +9,12 @@ spec:
     name: kanidm
     namespace: security
   displayname: Immich
-  origin: https://immich.${DOMAIN}/
+  origin: https://immich.diaoul.io/
   redirectUrl:
-    - https://immich.${DOMAIN}/auth/login
-    - https://immich.${DOMAIN}/user-settings
+    - https://immich.diaoul.io/auth/login
+    - https://immich.diaoul.io/user-settings
     # Immich forwards this to the app.immich:// scheme the mobile app listens on.
-    - https://immich.${DOMAIN}/api/oauth/mobile-redirect
+    - https://immich.diaoul.io/api/oauth/mobile-redirect
   scopeMap:
     - group: family
       scopes:

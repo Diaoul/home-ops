@@ -8,10 +8,6 @@ spec:
   interval: 1h
   path: ./kubernetes/apps/observability/grafana-operator/app
   prune: true
-  postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
   sourceRef:
     kind: GitRepository
     name: flux-system
@@ -34,10 +30,6 @@ spec:
       namespace: rook-ceph
     - name: kanidm
       namespace: security
-  postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
   interval: 1h
   path: ./kubernetes/apps/observability/grafana-operator/instance
   prune: true

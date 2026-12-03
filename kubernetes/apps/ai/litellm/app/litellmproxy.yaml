@@ -56,7 +56,7 @@ spec:
           name: litellm
           key: DATABASE_URL
     - name: PROXY_BASE_URL
-      value: https://litellm.${DOMAIN}
+      value: https://litellm.diaoul.io
     - name: PROXY_ADMIN_ID
       value: antoine
     - name: GENERIC_CLIENT_ID
@@ -72,11 +72,11 @@ spec:
     - name: GENERIC_CLIENT_USE_PKCE
       value: "true"
     - name: GENERIC_AUTHORIZATION_ENDPOINT
-      value: https://idm.${DOMAIN}/ui/oauth2
+      value: https://idm.diaoul.io/ui/oauth2
     - name: GENERIC_TOKEN_ENDPOINT
-      value: https://idm.${DOMAIN}/oauth2/token
+      value: https://idm.diaoul.io/oauth2/token
     - name: GENERIC_USERINFO_ENDPOINT
-      value: https://idm.${DOMAIN}/oauth2/openid/litellm/userinfo
+      value: https://idm.diaoul.io/oauth2/openid/litellm/userinfo
     - name: GENERIC_SCOPE
       value: openid email profile
   livenessProbe:
@@ -98,7 +98,7 @@ spec:
     port: 4000
   route:
     hostnames:
-      - litellm.${DOMAIN}
+      - litellm.diaoul.io
     parentRefs:
       - name: envoy-internal
         namespace: network

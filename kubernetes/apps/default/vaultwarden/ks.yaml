@@ -25,9 +25,6 @@ spec:
   retryInterval: 2m
   timeout: 5m
   postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
     substitute:
       APP: vaultwarden
       CAPACITY: 200Mi

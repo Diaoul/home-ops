@@ -20,9 +20,6 @@ spec:
   path: ./kubernetes/apps/observability/victoria-metrics/app
   prune: true
   postBuild:
-    substituteFrom:
-      - name: cluster-secrets
-        kind: Secret
     substitute:
       APP: victoria-metrics
       CAPACITY: 10Gi

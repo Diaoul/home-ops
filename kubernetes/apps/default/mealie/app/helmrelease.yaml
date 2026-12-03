@@ -27,15 +27,15 @@ spec:
               repository: ghcr.io/mealie-recipes/mealie
               tag: v3.32.0@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112
             env:
-              BASE_URL: https://mealie.${DOMAIN}
+              BASE_URL: https://mealie.diaoul.io
               API_DOCS: false
               SMTP_HOST: 10.0.3.1
               SMTP_PORT: 25
               SMTP_AUTH_STRATEGY: NONE
-              SMTP_FROM_EMAIL: admin@${DOMAIN}
+              SMTP_FROM_EMAIL: admin@diaoul.io
               OIDC_AUTH_ENABLED: true
               OIDC_SIGNUP_ENABLED: true
-              OIDC_CONFIGURATION_URL: https://idm.${DOMAIN}/oauth2/openid/mealie/.well-known/openid-configuration
+              OIDC_CONFIGURATION_URL: https://idm.diaoul.io/oauth2/openid/mealie/.well-known/openid-configuration
               OIDC_SCOPES_OVERRIDE: openid email profile groups_name
               OIDC_USER_CLAIM: preferred_username
               OIDC_AUTO_REDIRECT: false
@@ -66,7 +66,7 @@ spec:
     route:
       app:
         hostnames:
-          - mealie.${DOMAIN}
+          - mealie.diaoul.io
         parentRefs:
           - name: envoy-external
             namespace: network

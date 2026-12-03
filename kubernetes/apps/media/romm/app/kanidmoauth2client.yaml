@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: RomM
-  origin: https://romm.${DOMAIN}/
+  origin: https://romm.diaoul.io/
   redirectUrl:
-    - https://romm.${DOMAIN}/api/oauth/openid
+    - https://romm.diaoul.io/api/oauth/openid
   scopeMap:
     - group: family
       scopes:

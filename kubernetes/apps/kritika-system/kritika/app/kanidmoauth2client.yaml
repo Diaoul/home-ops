@@ -9,9 +9,9 @@ spec:
     name: kanidm
     namespace: security
   displayname: kritika
-  origin: https://kritika.${DOMAIN}/
+  origin: https://kritika.diaoul.io/
   redirectUrl:
-    - https://kritika.${DOMAIN}/auth/callback/oidc
+    - https://kritika.diaoul.io/auth/callback/oidc
   scopeMap:
     - group: admins
       scopes:

@@ -181,7 +181,7 @@ spec:
     route:
       webapp:
         hostnames:
-          - hermes.${DOMAIN}
+          - hermes.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -194,7 +194,7 @@ spec:
               request: 0s
       dashboard:
         hostnames:
-          - hermes-dash.${DOMAIN}
+          - hermes-dash.diaoul.io
         parentRefs:
           - name: envoy-internal
             namespace: network
