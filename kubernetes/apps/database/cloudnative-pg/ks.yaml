@@ -20,6 +20,9 @@ spec:
       - name: cluster-secrets
         kind: Secret
   targetNamespace: database
+  dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -89,6 +92,8 @@ spec:
     name: flux-system
     namespace: flux-system
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: cloudnative-pg-cluster
       namespace: database
   healthCheckExprs:

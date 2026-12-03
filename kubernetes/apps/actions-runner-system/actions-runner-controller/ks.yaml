@@ -22,6 +22,8 @@ metadata:
   name: actions-runner-controller-runners
 spec:
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: actions-runner-controller
     - name: miroir-config
       namespace: miroir-system

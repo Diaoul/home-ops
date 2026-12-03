@@ -4,18 +4,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./autobrr.yaml
-  - ./autobrr.sops.yaml
   - ./bookorbit.yaml
-  - ./bookorbit.sops.yaml
   - ./hindsight.yaml
-  - ./hindsight.sops.yaml
   - ./immich.yaml
-  - ./immich.sops.yaml
   - ./kritika.yaml
-  - ./kritika.sops.yaml
   - ./litellm.yaml
-  - ./litellm.sops.yaml
   - ./miniflux.yaml
-  - ./miniflux.sops.yaml
   - ./romm.yaml
-  - ./romm.sops.yaml

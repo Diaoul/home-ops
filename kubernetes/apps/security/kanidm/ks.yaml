@@ -45,6 +45,8 @@ spec:
       current: status.conditions.exists(c, c.type == 'Available' && c.status == 'True')
       failed: status.conditions.exists(c, c.type == 'Available' && c.status == 'False')
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: kaniop
     - name: rook-ceph-cluster
       namespace: rook-ceph
