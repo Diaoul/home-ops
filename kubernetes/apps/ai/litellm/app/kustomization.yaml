@@ -8,5 +8,5 @@ resources:
   - ./litellmteam.yaml
   - ./litellmvirtualkey.yaml
   - ./servicemonitor.yaml
-  - ./secret.sops.yaml
+  - ./externalsecret.yaml
   - ./models
