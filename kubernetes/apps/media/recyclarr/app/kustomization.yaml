@@ -5,7 +5,7 @@ kind: Kustomization
 resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
-  - ./secret.sops.yaml
+  - ./externalsecret.yaml
 configMapGenerator:
   - name: recyclarr
     files:

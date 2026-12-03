@@ -45,8 +45,6 @@ spec:
               QBITTORRENT_CATEGORY_AUDIOBOOK: audiobook
             envFrom:
               - secretRef:
-                  name: shelfmark
-              - secretRef:
                   name: shelfmark-kanidm-oauth2-credentials
             probes:
               liveness:

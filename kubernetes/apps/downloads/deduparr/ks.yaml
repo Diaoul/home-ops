@@ -20,3 +20,6 @@ spec:
       - name: cluster-secrets
         kind: Secret
   targetNamespace: downloads
+  dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets

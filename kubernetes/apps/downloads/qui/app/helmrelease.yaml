@@ -34,8 +34,6 @@ spec:
               TZ: Europe/Paris
             envFrom:
               - secretRef:
-                  name: qui
-              - secretRef:
                   name: qui-kanidm-oauth2-credentials
             probes:
               liveness: &probes
