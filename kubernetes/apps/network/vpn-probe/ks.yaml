@@ -6,6 +6,8 @@ metadata:
   name: vpn-probe
 spec:
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: multus-networks
   interval: 1h
   path: ./kubernetes/apps/network/vpn-probe/app

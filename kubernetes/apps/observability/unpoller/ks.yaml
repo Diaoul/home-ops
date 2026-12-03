@@ -16,3 +16,6 @@ spec:
   retryInterval: 1m
   timeout: 5m
   targetNamespace: observability
+  dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
