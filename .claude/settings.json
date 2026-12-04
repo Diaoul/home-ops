@@ -99,16 +99,18 @@
       "Bash(bws *)",
       "Bash(*bitwarden.key*)",
       "Bash(*secrets-provider.sh*)",
+      "Bash(flux *debug *)",
+      "Bash(helm *get *)",
+      "Bash(helm *status *)",
+      "Bash(rtk flux *debug *)",
+      "Bash(rtk helm *get *)",
+      "Bash(rtk helm *status *)",
       "Bash(talosctl reset *)",
       "Bash(topf secrets*)",
       "Bash(kubectl describe secret *)",
       "Bash(kubectl describe secrets *)",
-      "Bash(kubectl get secret *)",
-      "Bash(kubectl get secrets *)",
       "Bash(rtk kubectl describe secret *)",
       "Bash(rtk kubectl describe secrets *)",
-      "Bash(rtk kubectl get secret *)",
-      "Bash(rtk kubectl get secrets *)",
       "Bash(sops *)",
       "Read(./age.key)",
       "Bash(cat *age.key*)",
@@ -136,6 +138,10 @@
           {
             "type": "command",
             "command": "cmd=$(jq -r .tool_input.command); if printf \"%s\" \"$cmd\" | grep -qE \"(^|[^[:alnum:]_-])rendered(/|[[:space:]]|$)|topf[[:space:]]+render|just[[:space:]]+talos[[:space:]]+render\"; then echo \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"PreToolUse\\\",\\\"permissionDecision\\\":\\\"deny\\\",\\\"permissionDecisionReason\\\":\\\"Rendered Talos configs hold the cluster secrets: never render, read or write them\\\"}}\"; fi"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/kubectl-secret-guard.py"
           }
         ]
       }
