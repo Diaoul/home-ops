@@ -18,7 +18,6 @@
   ],
   rebaseWhen: "conflicted",
   suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
-  ignorePaths: ["**/*.sops.*"],
   flux: {
     managerFilePatterns: ["/^kubernetes/.+\\.ya?ml(?:\\.j2)?$/"],
   },

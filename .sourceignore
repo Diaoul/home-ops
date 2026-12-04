@@ -7,7 +7,6 @@ os/
 .envrc
 .gitignore
 .pre-commit-config.yaml
-.sops.yaml
 .yamllint.yaml
 LICENSE
 README.md

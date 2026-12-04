@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(bash scripts/kubeconform.sh)",
-      "Bash(bash scripts/sops-mismatch.sh)",
       "Bash(curl * https://alertmanager.diaoul.io*)",
       "Bash(curl * https://prometheus.diaoul.io*)",
       "Bash(curl * https://status.diaoul.io*)",
@@ -60,7 +59,6 @@
       "WebSearch"
     ],
     "ask": [
-      "Bash(bash scripts/sops-encrypt.sh *)",
       "Bash(flux resume *)",
       "Bash(flux suspend *)",
       "Bash(kubectl annotate *)",
@@ -98,6 +96,7 @@
     ],
     "deny": [
       "Bash(age *)",
+      "Bash(bws *)",
       "Bash(*bitwarden.key*)",
       "Bash(*secrets-provider.sh*)",
       "Bash(talosctl reset *)",

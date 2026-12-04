@@ -27,7 +27,7 @@ health:
 [doc('Run the checks CI runs on every pull request')]
 validate:
     bash scripts/kubeconform.sh kubernetes
-    bash scripts/sops-encrypted.sh
+    ! git grep -nE '^kind: Secret$' -- '*.yaml' '*.yml'
     bash scripts/renovate-sensitive.sh
     zizmor --offline .github/workflows
     yamllint .
