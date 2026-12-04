@@ -15,7 +15,7 @@ talos: talos-apply talos-talosconfig talos-kubeconfig
 
 [doc('Bootstrap apps into the Talos cluster')]
 [group('bootstrap')]
-apps: apps-ready apps-namespaces apps-secrets bitwarden-token apps-crds apps-helm
+apps: apps-ready apps-namespaces bitwarden-token apps-crds apps-helm
     just log info "Cluster is bootstrapped — Flux will start syncing the Git repository"
 
 [private]
@@ -51,22 +51,6 @@ apps-namespaces:
             just log info "Namespace applied" namespace "$ns"
         else
             just log fatal "Failed to apply namespace" namespace "$ns"
-        fi
-    done
-
-[private]
-[script]
-apps-secrets:
-    just log info "Applying secrets for apps"
-    for secret in \
-        "{{ source_directory() }}/sops-age.sops.yaml"
-    do
-        name="$(basename "$secret" .sops.yaml)"
-        if sops exec-file "$secret" \
-                "kubectl --namespace flux-system apply --server-side --filename {}" &>/dev/null; then
-            just log info "Secret applied" resource "$name"
-        else
-            just log fatal "Failed to apply secret" resource "$name"
         fi
     done
 
