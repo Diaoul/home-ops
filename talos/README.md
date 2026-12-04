@@ -30,10 +30,21 @@ under `data:` in `topf.yaml` and are reachable as `.Data.<key>`.
 | Path | Committed | Note |
 |---|---|---|
 | `topf.yaml`, `schematic.yaml`, `all/`, `control-plane/` | yes | no secrets |
-| `secrets.sops.yaml` | yes | SOPS-encrypted Talos secrets bundle (PGP + age) |
+| `bitwarden.key` | no | Bitwarden access token, read-only on the `Talos` project |
 | `talosconfig` | no | generated with `just talos talosconfig` |
 | `rendered/` | no | plaintext machine configs, `just talos render` |
 | `images/` | no | downloaded installer ISOs |
+
+## Secrets bundle
+
+The bundle `talosctl gen secrets` writes is the Bitwarden secret `talos`, in the `Talos` project.
+The cluster's own machine account has no access to that project: the bundle controls the nodes.
+
+`secrets-provider.sh` reads it each time topf needs it, with the access token in `bitwarden.key`:
+a machine account with **Can read** on `Talos` only. On a new laptop, create a token and write it there.
+
+For a new cluster with new keys, replace the value in Bitwarden with the output of
+`talosctl gen secrets -o -`.
 
 ## Adding or renumbering a node
 

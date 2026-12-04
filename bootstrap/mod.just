@@ -11,18 +11,12 @@ default:
 
 [doc('Bootstrap the Talos cluster')]
 [group('bootstrap')]
-talos: talos-secret talos-apply talos-talosconfig talos-kubeconfig
+talos: talos-apply talos-talosconfig talos-kubeconfig
 
 [doc('Bootstrap apps into the Talos cluster')]
 [group('bootstrap')]
 apps: apps-ready apps-namespaces apps-secrets bitwarden-token apps-crds apps-helm
     just log info "Cluster is bootstrapped — Flux will start syncing the Git repository"
-
-[private]
-[working-directory('../talos')]
-talos-secret:
-    just log info "Generating secrets"
-    topf secrets --confirm=false > /dev/null
 
 [private]
 [working-directory('../talos')]

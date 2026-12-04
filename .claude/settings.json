@@ -98,7 +98,10 @@
     ],
     "deny": [
       "Bash(age *)",
+      "Bash(*bitwarden.key*)",
+      "Bash(*secrets-provider.sh*)",
       "Bash(talosctl reset *)",
+      "Bash(topf secrets*)",
       "Bash(kubectl describe secret *)",
       "Bash(kubectl describe secrets *)",
       "Bash(kubectl get secret *)",
@@ -113,6 +116,7 @@
       "Bash(rtk cat *age.key*)",
       "Read(.venv/)",
       "Read(talos/talosconfig)",
+      "Read(./talos/bitwarden.key)",
       "Read(./talos/rendered/**)",
       "Edit(./talos/rendered/**)"
     ]

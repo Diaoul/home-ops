@@ -12,7 +12,7 @@ kubernetesVersion: v1.37.3
 schematicId: "@schematic.yaml"
 secureboot: true
 
-secretsPath: secrets.sops.yaml
+secretsProvider: ./secrets-provider.sh
 
 data:
   certSANs:
