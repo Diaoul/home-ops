@@ -8,6 +8,12 @@
       allowedVersions: "/^[0-9]+\\.[0-9]+\\.[0-9]+$/",
     },
     {
+      description: "LiteLLM publishes each release with and without a v prefix; keep the tags without",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/berriai/litellm"],
+      allowedVersions: "!/^v/",
+    },
+    {
       description: "Jellyfin dropped the patch component at 12.0; exclude per-build timestamped tags",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/jellyfin/jellyfin"],
