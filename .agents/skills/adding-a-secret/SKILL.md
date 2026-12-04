@@ -45,6 +45,20 @@ A changed value reaches the cluster within an hour, and Reloader restarts the ap
 
 ## A value shared by two secrets
 
-A CNPG role's password is in both `<app>-db` (see the `adding-an-app` skill, PostgreSQL) and the
-app's own secret. Tell the user to paste the same value in both: nothing shows a mismatch until
-the app fails to log in.
+Store it once and extract it from both `ExternalSecret`s. With a template, the Secret holds only
+the keys the template lists:
+
+```yaml
+  target:
+    template:
+      data:
+        APP_SECRET_KEY: "{{ .APP_SECRET_KEY }}"
+        DATABASE_URL: postgresql://<app>:{{ .password }}@postgres-rw.database.svc.cluster.local/<app>
+  dataFrom:
+    - extract:
+        key: <app>
+    - extract:
+        key: <app>-db
+```
+
+Never use `remoteRef.property`: the Bitwarden provider ignores it and returns the whole secret.

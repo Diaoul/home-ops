@@ -222,8 +222,8 @@ For an app needing a database:
    `kubernetes.io/basic-auth` Secret labelled `cnpg.io/reload: "true"`, from a Bitwarden secret
    holding `username` and `password`.
 3. Reference the file from `databases/kustomization.yaml`.
-4. Put the app's own connection string or password in its usual app secret — the same
-   password, so a rotation touches both Bitwarden secrets.
+4. In the app's `ExternalSecret`, extract `<app>-db` too and build the connection string or
+   password key from `{{ .password }}` in a template (see `adding-a-secret`).
 5. `dependsOn: cloudnative-pg-databases` (namespace `database`) in the app's `ks.yaml`.
 
 Reference: `kubernetes/apps/database/cloudnative-pg/databases/` plus any of its
