@@ -12,7 +12,7 @@ any change.
 | Storage | Rook-Ceph (block) + miroir (node-local / DRBD-replicated) |
 | Backup | kopiur (Kopia) → Garage S3 on the NAS (singularity.milkyway) |
 | Database | CloudNative-PG (PostgreSQL, HA) |
-| Secrets | SOPS + Age + PGP |
+| Secrets | External Secrets + Bitwarden Secrets Manager |
 | Helm charts | bjw-s/app-template (OCI) for nearly all apps |
 | Updates | Renovate (Mend Renovate app) |
 | Auth | Kanidm (kaniop); oauth2-proxy for ext-auth |
@@ -29,7 +29,7 @@ Layout: `kubernetes/flux/cluster/ks.yaml` is the Flux entrypoint;
 `.agents/skills/` holds the procedures; load the one that fits before starting:
 
 - `adding-an-app`: app templates, routes, ext-auth, persistence, PostgreSQL, network policies
-- `creating-a-sops-secret`: a new encrypted Secret, without seeing its values
+- `adding-a-secret`: a new Secret from Bitwarden, without seeing its values
 - `writing-a-pull-request` / `reviewing-pull-requests`
 - `cluster-health`, `gitops-config-survey`
 
@@ -46,7 +46,7 @@ Layout: `kubernetes/flux/cluster/ks.yaml` is the Flux entrypoint;
   from `components/common/`.
 - HTTPRoute through Envoy Gateway; never `Ingress`.
 - Name objects after the app, never with their kind (`myapp`, not `myapp-configmap`).
-- Never commit an unencrypted `*.sops.yaml`.
+- Never commit a `kind: Secret`, encrypted or not: values live in Bitwarden (`adding-a-secret`).
 - Before a new app or configuration pattern, check how [onedr0p/home-ops](https://github.com/onedr0p/home-ops)
   does it: `git show onedr0p/main:<path>`.
 - No `NetworkPolicy` without a capability to fence; see `adding-an-app` before writing or

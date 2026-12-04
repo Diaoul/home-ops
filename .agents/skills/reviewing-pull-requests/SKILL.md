@@ -6,9 +6,9 @@ description: Use when reviewing a pull request or Renovate update in this Flux r
 # Reviewing pull requests in home-ops
 
 Flux reconciles `kubernetes/` from `main` through a GitHub webhook: a
-merge rolls out at once. Secrets are SOPS-encrypted `*.sops.yaml` files
-whose key names stay in plaintext: judge key names and mappings from the
-manifests, and never decrypt one to review it.
+merge rolls out at once. Secrets come from Bitwarden through
+`ExternalSecret`s, so no value is in the repository: judge names and mappings
+from the manifests. A key missing in Bitwarden shows only after the merge.
 
 Report the review in chat. Never comment on, approve or merge the pull
 request: merging is the user's, by hand or with `just merge`.
@@ -217,8 +217,8 @@ values never mention:
   verified and what to look at after the merge.
 - Don't redo what the pull request's checks prove; a failing one is
   reported by its name, not rediscovered. `Validate - Manifests` runs
-  kubeconform, the SOPS encryption check, yamllint, yamlfmt and
-  `flate test all`, so schemas, encryption, formatting and whether every
+  kubeconform, the check for committed Secrets, yamllint, yamlfmt and
+  `flate test all`, so schemas, formatting and whether every
   HelmRelease renders are settled. `Image Pull - Success` means a cluster
   node pulled every changed image (`talosctl image pull`), so the tag,
   digest and platform exist. No check shows how the manifests change:

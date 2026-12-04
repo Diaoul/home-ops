@@ -116,8 +116,8 @@ spec:
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - ./externalsecret.yaml   # only if secrets exist
   - ./helmrelease.yaml
-  - ./secret.sops.yaml   # only if secrets exist
 ```
 
 ## Networking
@@ -175,8 +175,8 @@ with that label. See `media/sonarr` for the pattern.
 
 ## Secrets
 
-A secret goes in `app/secret.sops.yaml`, named after the app; write it with the
-`creating-a-sops-secret` skill.
+A secret is an `ExternalSecret` in `app/externalsecret.yaml`, named after the app; see the
+`adding-a-secret` skill.
 
 ## Persistence (kopiur + PVC)
 
@@ -218,12 +218,12 @@ For an app needing a database:
 
 1. Add `<app>.yaml` to `databases/` with a `DatabaseRole` (`login: true`,
    `passwordSecret: <app>-db`) and a `Database` (`owner: <app>`).
-2. Add `<app>.sops.yaml` there too: a `kubernetes.io/basic-auth` Secret named
-   `<app>-db`, labelled `cnpg.io/reload: "true"`, holding `username` and `password`.
-3. Reference both from `databases/kustomization.yaml`.
+2. In the same file, add an `ExternalSecret` named `<app>-db` whose template makes a
+   `kubernetes.io/basic-auth` Secret labelled `cnpg.io/reload: "true"`, from a Bitwarden secret
+   holding `username` and `password`.
+3. Reference the file from `databases/kustomization.yaml`.
 4. Put the app's own connection string or password in its usual app secret — the same
-   password, since there are no cross-namespace secrets, so a rotation touches both
-   files.
+   password, so a rotation touches both Bitwarden secrets.
 5. `dependsOn: cloudnative-pg-databases` (namespace `database`) in the app's `ks.yaml`.
 
 Reference: `kubernetes/apps/database/cloudnative-pg/databases/` plus any of its

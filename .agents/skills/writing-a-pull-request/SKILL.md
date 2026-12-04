@@ -123,7 +123,7 @@ so on the pull request and leave it open rather than starting a replacement.
 
 A leaked secret is not one of those cases. Once it has been pushed, forks, caches and this pull
 request's own view of the old commits keep it, so rewriting the branch fixes nothing: rotate the
-credential, then push the new encrypted value as an ordinary commit.
+credential and put the new value in Bitwarden.
 
 ## One-way doors
 
@@ -139,6 +139,5 @@ change's own words, including what to do instead:
   schema back. What it cannot undo is the objects already stored under the new version
   (`status.storedVersions`), which the old schema may be unable to serve or may reject.
 - **Secret rotation is one way** — once the old credential is revoked, nothing rolls back into a
-  working state. The new value lives in the current file and in the cluster; a revert brings
-  back the old encrypted value from history, and that credential is already revoked. Roll
-  forward with another new value instead of reverting.
+  working state. The new value lives in Bitwarden, which a revert does not touch. Roll forward with
+  another new value instead of reverting.
