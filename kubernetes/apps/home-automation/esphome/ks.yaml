@@ -6,6 +6,7 @@ metadata:
   name: esphome
 spec:
   components:
+    - ../../../../components/ext-auth
     - ../../../../components/persistence
   path: ./kubernetes/apps/home-automation/esphome/app
   sourceRef:
