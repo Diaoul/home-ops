@@ -3,7 +3,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: deduparr
+  name: cleanrr
 spec:
   interval: 1h
   chartRef:
@@ -11,7 +11,7 @@ spec:
     name: app-template
   values:
     controllers:
-      deduparr:
+      cleanrr:
         strategy: RollingUpdate
         annotations:
           reloader.stakater.com/auto: "true"
@@ -25,26 +25,24 @@ spec:
         containers:
           app:
             image:
-              repository: quay.io/kernald/deduparr
-              tag: 1.2.2@sha256:c55f38c79f75d10f699e94e54f3bb52e2cb3833e0631b210f34fc1d9dd1de0c8
+              repository: ghcr.io/zariel/cleanrr
+              tag: v0.3.0@sha256:a74f5055dcd287aa4003070bbc77d1581f4bb326c1e48cc29402ce67ae25a480
             env:
               TZ: Europe/Paris
-              DEDUPARR_LOG_LEVEL: info
-              DEDUPARR_RADARR_MOVIES_ENABLED: "true"
-              DEDUPARR_RADARR_MOVIES_URL: http://radarr.media.svc.cluster.local:7878
-              DEDUPARR_SONARR_SERIES_ENABLED: "true"
-              DEDUPARR_SONARR_SERIES_URL: http://sonarr.media.svc.cluster.local:8989
-              DEDUPARR_REMOVE_FROM_CLIENT: "false"
-              DEDUPARR_SCHEDULE: service
-              DEDUPARR_SERVICE__INTERVAL: 2m
-              DEDUPARR_SERVICE__PORT: &port 8286
+              CLEANRR_MINIMUM_AGE: 5m
+              CLEANRR_SERVERS__RADARR__URL: http://radarr.media.svc.cluster.local:7878
+              CLEANRR_SERVERS__SONARR__URL: http://sonarr.media.svc.cluster.local:8989
             envFrom:
               - secretRef:
-                  name: deduparr
+                  name: cleanrr
             probes:
               liveness:
                 enabled: true
+                custom: true
                 spec:
+                  httpGet:
+                    path: /health/live
+                    port: &port 8080
                   periodSeconds: 30
                   timeoutSeconds: 5
                   failureThreshold: 5
@@ -55,14 +53,16 @@ spec:
                   httpGet:
                     path: /health/ready
                     port: *port
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
+                custom: true
                 spec:
+                  httpGet:
+                    path: /health/startup
+                    port: *port
                   failureThreshold: 30
-                  periodSeconds: 10
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -77,3 +77,7 @@ spec:
         ports:
           http:
             port: *port
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: http

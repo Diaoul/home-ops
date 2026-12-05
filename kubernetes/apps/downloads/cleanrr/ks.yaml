@@ -3,9 +3,9 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: deduparr
+  name: cleanrr
 spec:
-  path: ./kubernetes/apps/downloads/deduparr/app
+  path: ./kubernetes/apps/downloads/cleanrr/app
   sourceRef:
     kind: GitRepository
     name: flux-system
