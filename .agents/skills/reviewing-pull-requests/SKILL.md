@@ -39,6 +39,11 @@ excerpts. Read it first. Go upstream when it is missing, truncated or
 ambiguous, and always for a major update or a jump over several versions:
 read every intermediate release, breaking changes land in the middle.
 
+A digest or patch update whose release notes are present and mark nothing
+as breaking is judged from the notes and a search of this repository. Read
+upstream source only to settle an entry the notes raise and leave unclear,
+never to audit what the notes already describe.
+
 ### Finding the upstream
 
 - An image at `<registry>/<owner>/<repo>` usually comes from `<owner>/<repo>`
@@ -74,7 +79,7 @@ read every intermediate release, breaking changes land in the middle.
 
 ### What breaks
 
-Flag in each release: `BREAKING CHANGE`, `⚠` or `!:` markers; removed or
+Flag in the release notes: `BREAKING CHANGE`, `⚠` or `!:` markers; removed or
 renamed Helm values, CRD fields, environment variables and flags; a
 required Kubernetes, Flux, Talos or kernel version; one-way schema or
 data migrations; changed defaults (authentication, storage class, ports,
@@ -83,7 +88,8 @@ default; and label values that changed while the key stayed, or resource
 names that dropped or gained a prefix, which break anything selecting on
 the old value while a search for the key still matches.
 
-Minor and patch updates carry breaking changes too. "Chart name prefix
+Minor and patch updates carry breaking changes too: read their notes as
+closely. "Chart name prefix
 removed" is ambiguous between label values and resource names: settle it
 from the PR or the template, not the sentence.
 
@@ -173,8 +179,11 @@ count, its source and what the limit leaves per unit. `gh pr list` stops at
 
 ### Security
 
-Read these from the render, not the values, since a chart adds what the
-values never mention:
+Check these when the change adds or alters one of them: a new app, a
+route, RBAC, a security context, a network policy, a credential, or a
+chart update whose render diff touches one. An update that moves only an
+image changes none of them. Read them from the render, not the values,
+since a chart adds what the values never mention:
 
 - **Who can reach it.** An HTTPRoute on `envoy-external` is public through
   the Cloudflare tunnel; `envoy-internal` is the LAN. For each path a new
