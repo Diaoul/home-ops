@@ -15,7 +15,8 @@ request: merging is the user's, by hand or with `just merge`.
 
 Use the sections that fit the pull request: a Renovate update, on a
 `renovate/` branch; a change under `kubernetes/`, a Renovate update's
-included; and what a check proves, for every review.
+included; what a check proves, for every review; and kritika's account,
+when the review runs in kritika.
 
 ## A Renovate update
 
@@ -40,9 +41,14 @@ ambiguous, and always for a major update or a jump over several versions:
 read every intermediate release, breaking changes land in the middle.
 
 A digest or patch update whose release notes are present and mark nothing
-as breaking is judged from the notes and a search of this repository. Read
-upstream source only to settle an entry the notes raise and leave unclear,
-never to audit what the notes already describe.
+as breaking is judged from the notes, the paths that changed upstream and
+a search of this repository. List those paths with one call,
+`gh api repos/<owner>/<repo>/compare/<old>...<new> --jq '.files[].filename'`,
+and read only the ones that change state or defaults where notes stay
+silent: database migrations, a config schema or the code that migrates
+it, the entrypoint or start script, and defaults (a `config.py`, the
+chart's `values.yaml`). Read no other upstream source unless the notes
+raise an entry and leave it unclear.
 
 ### Finding the upstream
 
@@ -79,7 +85,7 @@ never to audit what the notes already describe.
 
 ### What breaks
 
-Flag in the release notes: `BREAKING CHANGE`, `⚠` or `!:` markers; removed or
+Flag in each release: `BREAKING CHANGE`, `⚠` or `!:` markers; removed or
 renamed Helm values, CRD fields, environment variables and flags; a
 required Kubernetes, Flux, Talos or kernel version; one-way schema or
 data migrations; changed defaults (authentication, storage class, ports,
@@ -88,8 +94,7 @@ default; and label values that changed while the key stayed, or resource
 names that dropped or gained a prefix, which break anything selecting on
 the old value while a search for the key still matches.
 
-Minor and patch updates carry breaking changes too: read their notes as
-closely. "Chart name prefix
+Minor and patch updates carry breaking changes too. "Chart name prefix
 removed" is ambiguous between label values and resource names: settle it
 from the PR or the template, not the sentence.
 
@@ -233,3 +238,18 @@ since a chart adds what the values never mention:
   digest and platform exist. No check shows how the manifests change:
   diff them with flate (references/rendering.md). Neither check says the
   application works with the change.
+
+## In kritika
+
+kritika's confidence scorer judges the review by its checked lines and the
+sources it lists. It has the description and the diff but no tools: it
+never sees the commands the review ran or what they printed, and a
+release-note entry that no checked line covers lowers its score.
+
+- For an update, give every entry under the release notes' breaking
+  changes and upgrade notes, and every step the upgrade guide names, a
+  checked line of its own, including one that touches nothing here: name
+  the entry, then why it does not apply or what it changes.
+
+kritika's checkout has no git history, so only the head renders, as the
+head-alone build in `references/rendering.md` does.
