@@ -29,6 +29,7 @@
         "kubernetes/apps/kube-system/snapshot-controller/**",
         "kubernetes/apps/database/cloudnative-pg/**",
         "kubernetes/apps/kopiur-system/**",
+        "kubernetes/apps/external-secrets/**",
         // Deployment
         "kubernetes/apps/flux-system/flux-operator/**",
         "kubernetes/apps/flux-system/flux-instance/**",
