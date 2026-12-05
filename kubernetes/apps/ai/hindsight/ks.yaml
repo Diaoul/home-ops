@@ -5,6 +5,8 @@ kind: Kustomization
 metadata:
   name: hindsight
 spec:
+  components:
+    - ../../../../components/ext-auth
   path: ./kubernetes/apps/ai/hindsight/app
   sourceRef:
     kind: GitRepository
@@ -22,4 +24,7 @@ spec:
   interval: 1h
   retryInterval: 1m
   timeout: 5m
+  postBuild:
+    substitute:
+      APP: hindsight
   targetNamespace: ai
