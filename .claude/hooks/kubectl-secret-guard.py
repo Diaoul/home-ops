@@ -3,6 +3,7 @@ import json
 import re
 import shlex
 import sys
+from urllib.parse import unquote
 
 KEYS = "go-template={{range $k, $_ := .data}}{{println $k}}{{end}}"
 # No annotations: last-applied-configuration holds the values.
@@ -37,7 +38,15 @@ def tokens(command):
             segment.append(token)
 
 
+def decoded(word):
+    # The apiserver decodes %-escapes, so `--raw .../%73ecrets` reads Secrets.
+    while (plain := unquote(word)) != word:
+        word = plain
+    return word
+
+
 def reveals(words):
+    words = [decoded(w) for w in words]
     if "view-secret" in words:
         return True
     if not any(w.rsplit("/", 1)[-1] == "kubectl" for w in words) or not any(map(SECRET.search, words)):
@@ -55,9 +64,15 @@ def reveals(words):
 command = json.load(sys.stdin)["tool_input"]["command"]
 if "kubectl" in command or "view-secret" in command:
     try:
-        deny = reveals(list(tokens(command)))
+        words = list(tokens(command))
+        deny = reveals(words)
     except ValueError:
-        deny = re.search("secret", command, re.IGNORECASE)
+        words = []
+        deny = re.search("secret", decoded(command), re.IGNORECASE)
     if deny:
         decision = {"permissionDecision": "deny", "permissionDecisionReason": REASON}
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", **decision}}))
+    elif any(re.match(r"--raw\b", w) for w in words):
+        decision = {"permissionDecision": "ask", "permissionDecisionReason": "kubectl --raw reaches any API path"}
+    else:
+        sys.exit()
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", **decision}}))
