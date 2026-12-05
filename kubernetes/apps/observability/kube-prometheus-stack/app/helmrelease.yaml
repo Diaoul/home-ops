@@ -45,9 +45,6 @@ spec:
       route:
         main:
           enabled: true
-          # Agents and `just health` read its API, and Prometheus has no login of its own.
-          labels:
-            ext-auth.home-ops/skip: "true"
           hostnames:
             - prometheus.diaoul.io
           parentRefs:

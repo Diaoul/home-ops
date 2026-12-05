@@ -7,7 +7,6 @@ resources:
   - externalsecret.yaml
   - grafanadashboard.yaml
   - helmrelease.yaml
-  - httproute.yaml
   - ocirepository.yaml
   - prometheusrule-etcd.yaml
   - prometheusrule.yaml

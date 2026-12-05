@@ -5,8 +5,6 @@ kind: Kustomization
 metadata:
   name: kube-prometheus-stack
 spec:
-  components:
-    - ../../../../components/ext-auth
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets
@@ -14,9 +12,6 @@ spec:
       namespace: rook-ceph
   interval: 1h
   path: ./kubernetes/apps/observability/kube-prometheus-stack/app
-  postBuild:
-    substitute:
-      APP: kube-prometheus-stack
   prune: true
   sourceRef:
     kind: GitRepository

@@ -6,7 +6,6 @@ metadata:
   name: maintainerr
 spec:
   components:
-    - ../../../../components/ext-auth
     - ../../../../components/persistence
   path: ./kubernetes/apps/media/maintainerr/app
   dependsOn:
