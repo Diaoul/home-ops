@@ -25,10 +25,20 @@ spec:
       review:
         model: litellm/deepseek-v4-1-flash-1017-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
+        effort: low
         approve: true
+        agents:
+          - name: thorough
+            model: litellm/deepseek-v4-1-flash-1017-openrouter
+            fallback: litellm/minimax-m3-1-flash-openrouter
+            effort: medium
+            when:
+              - {name: people, expr: 'pr.author in ["Diaoul", "Teuzig"]'}
+              - {name: major, expr: 'pr.labels.exists(l, l.name == "type/major")'}
       confidence:
         model: litellm/deepseek-v4-1-flash-1017-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
+        effort: low
       embedding:
         model: litellm/voyage-code-4-openrouter
         dims: 1024
