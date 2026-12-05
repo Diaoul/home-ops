@@ -9,3 +9,14 @@ components:
 
 resources:
   - ./kritika/ks.yaml
+
+# kritika takes a public webhook and may create Jobs here: without this a compromised kritika
+# could start a privileged pod.
+patches:
+  - target:
+      kind: Namespace
+    patch: |-
+      - op: add
+        path: /metadata/labels
+        value:
+          pod-security.kubernetes.io/enforce: restricted
