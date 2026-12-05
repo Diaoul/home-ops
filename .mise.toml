@@ -24,7 +24,7 @@ yq = "latest"
 "aqua:zizmorcore/zizmor" = "latest"
 talos = "1.14.7"
 kubeconform = "0.8.0"
-"github:home-operations/flate" = "0.8.0"
+"github:home-operations/flate" = "0.8.1"
 crane = "0.22.1"
 "github:postfinance/topf" = "0.6.2"
 # python makes uv use mise's interpreter, not Arch's /usr/bin/python, which pacman
