@@ -25,9 +25,7 @@ spec:
         value: Europe/Paris
     envFrom:
       - secretRef:
-          name: sonarr
-      - secretRef:
-          name: radarr
+          name: recyclarr
     persistence:
       state:
         existingClaim: recyclarr
