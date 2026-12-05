@@ -45,8 +45,6 @@ spec:
               TZ: Europe/Paris
             envFrom:
               - secretRef:
-                  name: mealie
-              - secretRef:
                   name: mealie-kanidm-oauth2-credentials
             securityContext:
               allowPrivilegeEscalation: false
