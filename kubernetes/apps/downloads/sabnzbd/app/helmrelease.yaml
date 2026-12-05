@@ -12,6 +12,8 @@ spec:
   values:
     controllers:
       sabnzbd:
+        annotations:
+          reloader.stakater.com/auto: "true"
         pod:
           securityContext:
             runAsNonRoot: true
@@ -33,6 +35,9 @@ spec:
                 {{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster,
                 {{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local,
                 sabnzbd.diaoul.io
+            envFrom:
+              - secretRef:
+                  name: sabnzbd
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
