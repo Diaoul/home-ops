@@ -16,10 +16,6 @@ default:
 log lvl msg *args:
     gum log -t rfc3339 -s -l "{{ lvl }}" "{{ msg }}" {{ args }}
 
-[private]
-template file *args:
-    minijinja-cli "{{ file }}" {{ args }} | op inject
-
 [doc('Point-in-time cluster health; exits 1 on any FAIL')]
 health:
     bash "{{ justfile_dir() }}/scripts/health.sh"
