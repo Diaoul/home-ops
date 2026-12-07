@@ -1,8 +1,6 @@
 # Secrets
 *.pub
 *.key
-*.decrypted~*.yaml
-/age.key
 # Kubernetes
 kubeconfig
 # Talos
