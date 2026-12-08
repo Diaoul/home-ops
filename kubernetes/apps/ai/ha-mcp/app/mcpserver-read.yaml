@@ -1,0 +1,43 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
+# The same ha-mcp workload, limited to tools that change nothing in Home Assistant.
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: ha-mcp-read
+spec:
+  alias: ha_mcp_read
+  proxyRef: litellm
+  url: http://ha-mcp.ai.svc.cluster.local:8086/mcp
+  transport: http
+  params:
+    allowed_tools:
+      - ha_config_get_automation
+      - ha_config_get_calendar_events
+      - ha_config_get_category
+      - ha_config_get_dashboard
+      - ha_config_get_label
+      - ha_config_get_scene
+      - ha_config_get_script
+      - ha_config_list_dashboard_resources
+      - ha_config_list_groups
+      - ha_config_list_helpers
+      - ha_eval_template
+      - ha_get_app
+      - ha_get_automation_traces
+      - ha_get_device
+      - ha_get_entity
+      - ha_get_hacs_info
+      - ha_get_history
+      - ha_get_integration
+      - ha_get_logs
+      - ha_get_operation_status
+      - ha_get_overview
+      - ha_get_skill_guide
+      - ha_get_state
+      - ha_get_system_health
+      - ha_get_todo
+      - ha_get_zone
+      - ha_list_floors_areas
+      - ha_list_services
+      - ha_search

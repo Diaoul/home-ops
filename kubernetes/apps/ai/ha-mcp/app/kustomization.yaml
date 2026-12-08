@@ -6,3 +6,4 @@ resources:
   - ./ciliumnetworkpolicy.yaml
   - ./externalsecret.yaml
   - ./mcpserver.yaml
+  - ./mcpserver-read.yaml
