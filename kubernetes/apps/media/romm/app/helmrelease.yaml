@@ -124,6 +124,11 @@ spec:
         globalMounts:
           - path: /romm/library/roms
             subPath: games/roms
+      run:
+        type: emptyDir
+        medium: Memory
+        globalMounts:
+          - path: /run
       nginx-conf:
         type: emptyDir
         globalMounts:
