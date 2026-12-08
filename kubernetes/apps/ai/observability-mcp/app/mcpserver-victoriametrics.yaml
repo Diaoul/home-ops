@@ -21,6 +21,9 @@ spec:
         value: http
       - name: MCP_LISTEN_ADDR
         value: :8080
+      # Replaces the default list, repeated here; documentation's in-memory index alone takes ~870 MB.
+      - name: MCP_DISABLED_TOOLS
+        value: export,flags,metric_relabel_debug,downsampling_filters_debug,retention_filters_debug,test_rules,documentation
       - name: TZ
         value: Europe/Paris
     podSecurityContext:
@@ -36,6 +39,6 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 768Mi
+        memory: 128Mi
       limits:
-        memory: 1Gi
+        memory: 256Mi
