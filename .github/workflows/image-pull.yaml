@@ -61,7 +61,7 @@ jobs:
     runs-on: ${{ github.event.repository.name }}-runner
     env:
       # renovate: datasource=github-releases depName=siderolabs/talos
-      TALOSCTL_VERSION: v1.14.7
+      TALOSCTL_VERSION: v1.14.8
     strategy:
       matrix:
         image: ${{ fromJSON(needs.extract.outputs.images) }}
