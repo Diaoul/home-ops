@@ -13,7 +13,7 @@ spec:
     name: grafana-mcp
     key: MCP_GRAFANA_SERVER_TOKEN
   workload:
-    image: docker.io/grafana/mcp-grafana:2.6.0@sha256:d7cf542e0c58f4b0a40404c7a122ae396f2ae20849158755bad3e33a7209abea
+    image: docker.io/grafana/mcp-grafana:2.7.0@sha256:e01df3c489fd9efcc93c768b0bcc6db7d4884e2b814bd64a7c61f97f8249d67b
     port: 8000
     path: /mcp
     # The image's entrypoint pins the SSE transport.
