@@ -9,7 +9,7 @@ spec:
   proxyRef: litellm
   transport: http
   workload:
-    image: ghcr.io/sirkirby/unifi-network-mcp:0.56.0@sha256:cff426ec5e6c857ad64f29deb7b13415e04e7822beba40ca5f0731f88a0bc789
+    image: ghcr.io/sirkirby/unifi-network-mcp:0.57.4@sha256:9c3fa8652176954493dd608db90c7cb884f2f10a14b587a1116d2a0bd52e2923
     port: 3000
     path: /mcp
     env:
