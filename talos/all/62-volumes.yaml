@@ -5,7 +5,7 @@ name: EPHEMERAL
 provisioning:
   diskSelector:
     match: system_disk
-  maxSize: 50GiB
+  maxSize: 75GiB
 ---
 apiVersion: v1alpha1
 kind: RawVolumeConfig
@@ -14,4 +14,4 @@ provisioning:
   diskSelector:
     match: system_disk
   grow: true
-  minSize: 50GiB
+  minSize: 35GiB
