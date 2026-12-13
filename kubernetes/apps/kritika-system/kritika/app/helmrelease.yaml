@@ -35,6 +35,8 @@ spec:
             when:
               - {name: people, expr: 'pr.author in ["Diaoul", "Teuzig"]'}
               - {name: major, expr: 'pr.labels.exists(l, l.name == "type/major")'}
+      agent:
+        steps: 30
       confidence:
         model: litellm/deepseek-v4-1-flash-1017-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
