@@ -14,4 +14,4 @@ provisioning:
   diskSelector:
     match: system_disk
   grow: true
-  minSize: 35GiB
+  minSize: 30GiB
