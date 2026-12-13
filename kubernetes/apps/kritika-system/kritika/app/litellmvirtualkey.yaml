@@ -5,7 +5,7 @@ kind: LiteLLMVirtualKey
 metadata:
   name: kritika
 spec:
-  maxBudget: "5"
+  maxBudget: "10"
   budgetDuration: 30d
   keyAlias: kritika
   models:
