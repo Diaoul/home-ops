@@ -59,6 +59,33 @@ A node outside `.24`–`.31` makes the `Image Pull` workflow hang and time out
 against that node rather than fail with a useful error. Widen the `except` entry
 when you add one.
 
+## Resizing the system disk partitions
+
+`all/62-volumes.yaml` splits the system disk between `EPHEMERAL` (`/var`: images,
+logs, emptyDirs) and the `r-miroir` raw volume (miroir's thin pool, which holds the
+`postgres` instances' `miroir-local` volumes). Talos sizes partitions only when it
+creates them: a running node keeps its split until its system disk is wiped, and
+`miroir` sits right after `EPHEMERAL`, so neither can grow in place.
+
+`just talos reset-node` wipes only STATE and EPHEMERAL, which keeps the old
+`r-miroir` partition. To move a node to the split in `62-volumes.yaml`, one node at
+a time:
+
+1. If the node holds a `postgres` instance (`kubectl get pods -n database -o wide`),
+   cordon the node and remove the instance with
+   `kubectl cnpg destroy postgres <instance> -n database` (`3` for `postgres-3`),
+   which deletes its pod and volume; CNPG recreates it on
+   another node. Wait for `kubectl cnpg status postgres -n database` to show every
+   instance streaming.
+2. Wipe the whole system disk; Ceph's OSD is on `nvme0n1` and is not touched:
+   `topf reset --nodes-filter "^<node>$" --full=true --confirm=false --wait-for-maintenance`
+3. Reinstall from maintenance mode: `just talos apply-node <node>`.
+4. Check the new sizes with `talosctl -n <ip> get volumestatus` (`EPHEMERAL` and
+   `r-miroir`), then wait for the node to be `Ready`, Ceph `HEALTH_OK` and miroir's
+   pool on the node (`miroir_pool_capacity_bytes`) before the next node.
+
+Nodes without a `postgres` instance go first.
+
 ## Upgrades
 
 Talos version upgrades are driven **in-cluster by tuppr** (`TalosUpgrade` in
