@@ -246,10 +246,26 @@ sources it lists. It has the description and the diff but no tools: it
 never sees the commands the review ran or what they printed, and a
 release-note entry that no checked line covers lowers its score.
 
-- For an update, give every entry under the release notes' breaking
-  changes and upgrade notes, and every step the upgrade guide names, a
-  checked line of its own, including one that touches nothing here: name
-  the entry, then why it does not apply or what it changes.
+- For an update, cover every entry under the release notes' breaking
+  changes and upgrade notes, and every step the upgrade guide names. An
+  entry that touches something here gets a checked line of its own: the
+  entry, then what it changes. Entries that touch nothing here share one
+  line that names them and the search that came up empty: "`<version>`'s
+  `<entry>` and `<entry>`: nothing here sets them (searched `kubernetes/`
+  for `<flag>`, `<value>`)".
+- State the reach of each dependency the update moves in one checked line,
+  with its evidence: standalone when nothing else here calls it ("nothing
+  in `kubernetes/` refers to `romm.media.svc`"), shared when other apps
+  do, naming them. A rating an earlier update of the same dependency got
+  is not evidence: judge this step.
+- Write at most about ten checked lines, each a different fact, and each
+  fact once. The score reads the summary, not its length: a summary that
+  repeats itself costs tokens and can leave the scorer no room to answer.
+- Every step resends the whole conversation, and a review stops at its
+  step limit. Budget tool calls to the update: about 8 for a digest or
+  patch, 15 for a minor, as many as it needs for a major or a pull request
+  by a person. Stop reading once the release notes and the searches here
+  settle each entry; submit rather than re-read what you already have.
 
 kritika's checkout has no git history, so only the head renders, as the
 head-alone build in `references/rendering.md` does.
