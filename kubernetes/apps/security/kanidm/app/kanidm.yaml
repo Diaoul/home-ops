@@ -6,7 +6,7 @@ metadata:
   name: kanidm
 spec:
   domain: idm.diaoul.io
-  image: kanidm/server:1.12.3@sha256:584c9b301e1c24cf7e62b808b19d13904f11e4a55887b68368e157824fa39b6c
+  image: kanidm/server:1.12.4@sha256:d806c9b1ed39ee066b4128afc09d9b5ede5dd815e6b9ee272aef44f21976677f
   disableUpgradeChecks: true
   replicaGroups:
     - name: default
@@ -49,7 +49,7 @@ spec:
         storageClassName: ceph-block
   tlsSecretName: kanidm-tls
   mailSender:
-    image: kanidm/tools:1.12.3@sha256:f910baf277fa46f39f005b1c7bf601929a069054c2e81e7545e78ea59879357d
+    image: kanidm/tools:1.12.4@sha256:230db50c0567e77b4c2258e1a8e9e98d6e5dacf38e0759003056754074bf0bfa
     relay: smtp://smtp.milkyway:25
     fromAddress: admin@diaoul.io
     smtpCaBundleRef:
