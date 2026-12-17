@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: esphome/esphome
-              tag: 2026.11.3@sha256:db95cae8ee4a6a7dc26c3df34b9b3a5fa53d0ca6eebe63ce4b755fc1f65c9024
+              tag: 2026.12.1@sha256:b6b3e5196f1cf31bd8ea3223e45762b52aaca729a1b3e36284a4b28f21594f3e
             env:
               CCACHE_DIR: /config/.esphome/ccache
               ESPHOME_DASHBOARD_USE_PING: true
