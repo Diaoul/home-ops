@@ -14,7 +14,7 @@ spec:
     name: github-mcp
     key: GITHUB_TOKEN
   workload:
-    image: ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
+    image: ghcr.io/github/github-mcp-server:v2.4.1@sha256:7eae7f2c66ead4304e5695676cdcb17469fbf3eaa557c1fcb664adb934af7bf6
     command:
       - /server/github-mcp-server
     args:
