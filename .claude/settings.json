@@ -91,6 +91,7 @@
       "Bash(talosctl get *)",
       "Bash(talosctl read *)",
       "Bash(talosctl reboot *)",
+      "Bash(talosctl reset *)",
       "Bash(talosctl shutdown *)",
       "Bash(talosctl upgrade *)"
     ],
@@ -104,7 +105,6 @@
       "Bash(rtk flux *debug *)",
       "Bash(rtk helm *get *)",
       "Bash(rtk helm *status *)",
-      "Bash(talosctl reset *)",
       "Bash(topf secrets*)",
       "Bash(kubectl describe secret *)",
       "Bash(kubectl describe secrets *)",
