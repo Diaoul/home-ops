@@ -68,30 +68,34 @@ creates them: a running node keeps its split until its system disk is wiped, and
 `miroir` sits right after `EPHEMERAL`, so neither can grow in place.
 
 `just talos reset-node` wipes only STATE and EPHEMERAL, which keeps the old
-`r-miroir` partition, and a full wipe removes the boot partitions too: the node then
-boots only from the installer ISO. The 120 GB disk holds the 2.2 GB secure-boot EFI
-partition, META, STATE, `EPHEMERAL` and `r-miroir`; a `minSize` that leaves less
-than that fails `r-miroir` with `no disks matched for volume`. To move a node to the
-split in `62-volumes.yaml`, one node at a time:
+`r-miroir` partition, and Talos activates the LVM volume group on it at every boot,
+maintenance mode included, so `talosctl wipe disk` refuses it there. The reset can
+wipe it instead: it drops every partition it wipes and keeps EFI and META, so the
+node reboots from disk without the installer ISO. The 120 GB disk holds the 2.2 GB
+secure-boot EFI partition, META, STATE, `EPHEMERAL` and `r-miroir`; a `minSize`
+that leaves less than that fails `r-miroir` with `no disks matched for volume`. To
+move a node to the split in `62-volumes.yaml`, one node at a time:
 
 1. If the node holds a `postgres` instance (`kubectl get pods -n database -o wide`),
-   cordon the node and remove the instance with
-   `kubectl cnpg destroy postgres <instance> -n database` (`3` for `postgres-3`),
-   which deletes its pod and volume; CNPG recreates it on another node. Wait for
-   `kubectl cnpg status postgres -n database` to show every instance streaming.
-2. Write the installer to a USB key: `just talos download-image <node>`, then `dd`
-   `images/talos-<version>-secureboot-<schematic>.iso` to the key.
-3. Wipe the whole system disk; Ceph's OSD is on `nvme0n1`, outside the install
-   disk's selector, and is not touched:
-   `topf reset --nodes-filter "^<node>$" --full=true --confirm=false`
-4. Boot the node from the key; it comes up in maintenance mode on its usual IP.
-5. Install: `topf apply --nodes-filter "^<node>$" --confirm=false`. Pull the key
-   once the node goes unreachable; it reboots into the install. If it stays on
-   "reboot from disk" with only ping answering, power-cycle it.
-6. Check the new sizes with `talosctl -n <ip> get volumestatus` (`EPHEMERAL` and
-   `r-miroir` both `ready`). A later `topf apply` refuses with `kubelet not
-   healthy` for the first minute after boot; retry. Wait for the node to be
-   `Ready`, Ceph `HEALTH_OK` and the node's miroir agent `2/2` before the next node.
+   cordon the node, switch the primary away first if it is the primary
+   (`kubectl cnpg promote postgres <other instance> -n database`), and remove the
+   instance with `kubectl cnpg destroy postgres <instance> -n database` (`3` for
+   `postgres-3`), which deletes its pod and volume; CNPG recreates it on another
+   node. Wait for `kubectl cnpg status postgres -n database` to show every instance
+   streaming.
+2. Reset, wiping the three volumes; Ceph's OSD is on `nvme0n1` and is not touched:
+   `talosctl -n <ip> reset --graceful=true --reboot=true --system-labels-to-wipe STATE
+   --system-labels-to-wipe EPHEMERAL --system-labels-to-wipe r-miroir`
+3. The node comes back in maintenance mode on its usual IP after about 4 minutes.
+   `talosctl -n <ip> get discoveredvolumes --insecure` must list only `EFI` and
+   `META` on `sda`.
+4. `topf apply --nodes-filter "^<node>$" --confirm=false`, then check the sizes with
+   `talosctl -n <ip> get volumestatus` (`EPHEMERAL` and `r-miroir` both `ready`) and
+   uncordon the node.
+5. Wait for the node to be `Ready`, Ceph `HEALTH_OK`, the node's miroir agent `2/2`
+   and `just health` clean. The drain and the descheduler move pods around, and
+   their image pulls share the system disk with etcd: wait for etcd's fsync latency
+   to settle before resetting the next control-plane node.
 
 Nodes without a `postgres` instance go first.
 
