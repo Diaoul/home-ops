@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: docker.io/alpine/curl
-              tag: 8.24.0@sha256:731de26010a7f054510bbc48a6109bab1374879c4e278b1ead497cc4eddc10e1
+              tag: 8.24.0@sha256:4ad24d80f9df9753fcb9fc88242bb74b9144b42cfd06ef5d564a3a6a00095d66
             command:
               - /scripts/probe.sh
             envFrom:
