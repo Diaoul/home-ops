@@ -68,6 +68,8 @@ spec:
                   - node.kubernetes.io/disk-pressure
                   - node.kubernetes.io/memory-pressure
                   - node.kubernetes.io/pid-pressure
+                  # set while the Cilium agent restarts; running pods keep working
+                  - node.cilium.io/agent-not-ready
             - name: RemovePodsViolatingTopologySpreadConstraint
           plugins:
             balance:
