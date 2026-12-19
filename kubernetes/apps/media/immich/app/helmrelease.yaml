@@ -176,6 +176,12 @@ spec:
           machine-learning:
             app:
               - path: /cache
+      server-cache:
+        existingClaim: immich-server-cache
+        advancedMounts:
+          server:
+            app:
+              - path: /cache
       tmp:
         type: emptyDir
         globalMounts:
