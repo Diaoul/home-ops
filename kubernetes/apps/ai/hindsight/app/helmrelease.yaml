@@ -30,6 +30,9 @@ spec:
                     name: hindsight-litellm
                     key: key
               HINDSIGHT_API_MCP_STATELESS: "true"
+              # The local cross-encoder scores ~150 ms per candidate on CPU; Hermes waits 8 s per recall.
+              HINDSIGHT_API_RERANKER_MAX_CANDIDATES: "60"
+              HINDSIGHT_API_RERANKER_LOCAL_BUCKET_BATCHING: "true"
               HINDSIGHT_API_WORKER_ID: hindsight
               HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
               # The embedding and reranking models are baked into the image.
