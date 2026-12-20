@@ -2,6 +2,15 @@
 agent:
   restart_drain_timeout: 240
 
+auxiliary:
+  compression: &deepseek
+    provider: litellm
+    model: deepseek-v4-1-flash-1017-openrouter
+  curator:
+    provider: claude-subscription-directsdk-experimental
+    model: opus
+  title_generation: *deepseek
+
 dashboard:
   oauth:
     provider: self-hosted
