@@ -6,7 +6,6 @@ dashboard:
       client_id: hermes
       issuer: https://idm.diaoul.io/oauth2/openid/hermes
       scopes: openid profile email
-  public_url: https://hermes-dash.diaoul.io
 
 providers:
   litellm:

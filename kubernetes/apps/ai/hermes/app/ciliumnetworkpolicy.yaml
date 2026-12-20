@@ -19,8 +19,6 @@ spec:
             gateway.networking.k8s.io/gateway-name: envoy-internal
       toPorts:
         - ports:
-            - port: "9119"
-              protocol: TCP
             - port: "9120"
               protocol: TCP
   egressDeny:

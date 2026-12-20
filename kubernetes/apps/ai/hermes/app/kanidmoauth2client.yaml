@@ -13,7 +13,6 @@ spec:
   redirectUrl:
     - https://hermes.diaoul.io/api/auth/oidc/callback
     - https://hermes.diaoul.io/auth/callback
-    - https://hermes-dash.diaoul.io/auth/callback
   # Every account admitted gets a shell in the pod.
   scopeMap:
     - group: admins
