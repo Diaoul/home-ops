@@ -5,7 +5,7 @@ agent:
 auxiliary:
   compression: &deepseek
     provider: litellm
-    model: deepseek-v4-1-flash-1017-openrouter
+    model: deepseek-v4-1-flash-1214-openrouter
   curator:
     provider: claude-subscription-directsdk-experimental
     model: opus
@@ -21,7 +21,7 @@ dashboard:
 
 fallback_providers:
   - provider: litellm
-    model: deepseek-v4-1-flash-1017-openrouter
+    model: deepseek-v4-1-flash-1214-openrouter
 
 providers:
   litellm:
