@@ -16,6 +16,10 @@ apply-ks dir ks="*":
 browse-pvc namespace claim:
     kubectl browse-pvc -n {{ namespace }} -i mirror.gcr.io/alpine:latest {{ claim }}
 
+[doc('List Hermes plugin updates and the dependencies they declare')]
+hermes-plugins *profiles="default hass dev":
+    bash "{{ justfile_dir() }}/scripts/hermes-plugins.sh" {{ profiles }}
+
 [doc('Delete local Flux Kustomization')]
 delete-ks dir ks="*":
     just kubernetes render-local-ks "{{ dir }}" "{{ ks }}" | kubectl delete -f /dev/stdin
