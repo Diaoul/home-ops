@@ -10,6 +10,10 @@ dashboard:
       issuer: https://idm.diaoul.io/oauth2/openid/hermes
       scopes: openid profile email
 
+fallback_providers:
+  - provider: litellm
+    model: deepseek-v4-1-flash-1017-openrouter
+
 providers:
   litellm:
     api: http://litellm.ai.svc.cluster.local:4000/v1
