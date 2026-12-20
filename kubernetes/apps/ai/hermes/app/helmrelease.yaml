@@ -24,7 +24,8 @@ spec:
             fsGroupChangePolicy: OnRootMismatch
             seccompProfile:
               type: RuntimeDefault
-          terminationGracePeriodSeconds: 60
+          # Covers agent.restart_drain_timeout in resources/config.yaml.
+          terminationGracePeriodSeconds: 300
         initContainers:
           # The image's own boot hook runs this through `s6-setuidgid`, which needs CAP_SETGID
           # (NousResearch/hermes-agent#118265); nothing to migrate before the first config exists.
@@ -111,6 +112,8 @@ spec:
               # Kanban workers drop MISE_* and run with the profile's HOME, where the shims find no claude.
               PATH: /command:/opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/installs/aqua-anthropics-claude-code/latest:/opt/data/.local/share/mise/shims:/opt/mise:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
+              # s6-overlay waits 3 s for services at shutdown by default, cutting the gateway's drain short.
+              S6_SERVICES_GRACETIME: "280000"
               HERMES_DASHBOARD_OIDC_CLIENT_SECRET:
                 valueFrom:
                   secretKeyRef:

@@ -1,4 +1,7 @@
 ---
+agent:
+  restart_drain_timeout: 240
+
 dashboard:
   oauth:
     provider: self-hosted
