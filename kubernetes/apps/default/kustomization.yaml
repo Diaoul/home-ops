@@ -9,5 +9,6 @@ resources:
   - ./thelounge/ks.yaml
   - ./mealie/ks.yaml
   - ./miniflux/ks.yaml
+  - ./obsidian-couchdb/ks.yaml
   - ./searxng/ks.yaml
   - ./vaultwarden/ks.yaml
