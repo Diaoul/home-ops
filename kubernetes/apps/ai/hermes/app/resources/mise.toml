@@ -1,2 +1,3 @@
 [tools]
+"aqua:anthropics/claude-code" = "2.1.353"
 gh = "2.103.3"

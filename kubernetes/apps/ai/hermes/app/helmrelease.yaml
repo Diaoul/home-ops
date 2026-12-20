@@ -239,6 +239,17 @@ spec:
             app:
               - path: /mnt/secrets/hindsight
                 readOnly: true
+      claude-token:
+        type: secret
+        name: hermes
+        items:
+          - key: CLAUDE_CODE_OAUTH_TOKEN
+            path: token
+        advancedMounts:
+          hermes:
+            app:
+              - path: /mnt/secrets/claude
+                readOnly: true
       # Read-only so the agent cannot loosen the sender check that gates its own wake-ups.
       scripts:
         type: configMap
