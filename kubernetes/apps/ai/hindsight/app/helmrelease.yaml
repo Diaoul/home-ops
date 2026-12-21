@@ -101,7 +101,7 @@ spec:
           app:
             image:
               repository: ghcr.io/vectorize-io/hindsight-control-plane
-              tag: 1.3.3@sha256:3f3f542a41483f263939b96f39f7b4bedfc66be83923e1f9281d945fbd965b07
+              tag: 1.4.0@sha256:39ddcb8db37ac7c94028b421b6fd3ea07fdbbebdd18e0397d738e11da53444b5
             # The image's start script insists on a writable embedded-database directory,
             # which only the API uses.
             command:
