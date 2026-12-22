@@ -18,8 +18,8 @@ spec:
         oidc:
           name: Kanidm
           issuer: https://idm.diaoul.io/oauth2/openid/kritika
-          clientId: {env: KRITIKA_OIDC_CLIENT_ID}
-          clientSecret: {env: KRITIKA_OIDC_CLIENT_SECRET}
+          clientId: { env: KRITIKA_OIDC_CLIENT_ID }
+          clientSecret: { env: KRITIKA_OIDC_CLIENT_SECRET }
           rolesClaim: kritika_role
           roleMappingExpr: '"admin" in roles ? "admin" : ""'
       review:
@@ -33,8 +33,8 @@ spec:
             fallback: litellm/minimax-m3-1-flash-openrouter
             effort: medium
             when:
-              - {name: people, expr: 'pr.author in ["Diaoul", "Teuzig"]'}
-              - {name: major, expr: 'pr.labels.exists(l, l.name == "type/major")'}
+              - { name: people, expr: 'pr.author in ["Diaoul", "Teuzig"]' }
+              - { name: major, expr: 'pr.labels.exists(l, l.name == "type/major")' }
       agent:
         steps: 30
       confidence:
@@ -50,20 +50,20 @@ spec:
         github:
           accounts:
             - Diaoul
-          clientId: {env: KRITIKA_GITHUB_CLIENT_ID}
-          privateKey: {env: KRITIKA_GITHUB_PRIVATE_KEY}
-          webhookSecret: {env: KRITIKA_GITHUB_WEBHOOK_SECRET}
+          clientId: { env: KRITIKA_GITHUB_CLIENT_ID }
+          privateKey: { env: KRITIKA_GITHUB_PRIVATE_KEY }
+          webhookSecret: { env: KRITIKA_GITHUB_WEBHOOK_SECRET }
       providers:
         litellm:
           type: openai
           baseUrl: http://litellm.ai.svc.cluster.local:4000/v1
-          apiKey: {env: KRITIKA_LITELLM_API_KEY}
+          apiKey: { env: KRITIKA_LITELLM_API_KEY }
           headers:
             x-litellm-session-id: "{session}"
           # OpenRouter's off-peak list prices; DeepSeek doubles on weekdays 01:00-04:00 and 06:00-10:00 UTC.
           pricing:
-            deepseek-v4-1-flash-1017-openrouter: {input: 0.15, output: 0.6, cacheRead: 0.003}
-            minimax-m3-1-flash-openrouter: {input: 0.15, output: 0.6, cacheRead: 0.015}
+            deepseek-v4-1-flash-1017-openrouter: { input: 0.15, output: 0.6, cacheRead: 0.003 }
+            minimax-m3-1-flash-openrouter: { input: 0.15, output: 0.6, cacheRead: 0.015 }
       egress:
         allow:
           - "*"
@@ -74,7 +74,7 @@ spec:
           - "*.internal"
       trigger:
         exclude:
-          - {name: forks, expr: pr.fork && pr.author != "Teuzig"}
+          - { name: forks, expr: pr.fork && pr.author != "Teuzig" }
     env:
       KRITIKA_OIDC_CLIENT_ID:
         valueFrom:

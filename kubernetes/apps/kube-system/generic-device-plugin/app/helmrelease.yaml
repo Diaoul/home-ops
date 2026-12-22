@@ -20,7 +20,7 @@ spec:
             feature.node.kubernetes.io/custom-google-coral: "true"
           priorityClassName: system-node-critical
           securityContext:
-            seccompProfile: {type: RuntimeDefault}
+            seccompProfile: { type: RuntimeDefault }
         containers:
           app:
             image:
@@ -34,7 +34,7 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
-              capabilities: {drop: ["ALL"]}
+              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 10m

@@ -22,7 +22,7 @@ before adding a new one.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: <app>                              # no namespace: apps/<namespace>/kustomization.yaml sets it
+  name: <app> # no namespace: apps/<namespace>/kustomization.yaml sets it
 spec:
   targetNamespace: <namespace>
   interval: 1h
@@ -34,23 +34,23 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: false                              # true only if another Kustomization dependsOn this one being healthy
+  wait: false # true only if another Kustomization dependsOn this one being healthy
   # Include ONLY the components that this app actually needs:
   components:
-    - ../../../../components/persistence   # if app needs PVC + kopiur backup
-    - ../../../../components/ext-auth      # if app needs a Kanidm login
-    - ../../../../components/zeroscaler    # if app mounts NFS (media/downloads)
+    - ../../../../components/persistence # if app needs PVC + kopiur backup
+    - ../../../../components/ext-auth # if app needs a Kanidm login
+    - ../../../../components/zeroscaler # if app mounts NFS (media/downloads)
   dependsOn:
-    - name: rook-ceph-cluster              # if using ceph-block storage
+    - name: rook-ceph-cluster # if using ceph-block storage
       namespace: rook-ceph
-    - name: kopiur-repository              # if using persistence component
+    - name: kopiur-repository # if using persistence component
       namespace: kopiur-system
-    - name: cloudnative-pg-databases       # if using PostgreSQL
+    - name: cloudnative-pg-databases # if using PostgreSQL
       namespace: database
   postBuild:
     substitute:
       APP: <app>
-      CAPACITY: 5Gi                        # if using persistence component
+      CAPACITY: 5Gi # if using persistence component
 ```
 
 ### `app/helmrelease.yaml` — HelmRelease (app-template)
@@ -65,7 +65,7 @@ spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: app-template                     # per-namespace copy from components/common
+    name: app-template # per-namespace copy from components/common
   values:
     controllers:
       <app>:
@@ -75,7 +75,7 @@ spec:
           app:
             image:
               repository: <registry>/<image>
-              tag: <version>@sha256:<digest>   # ALWAYS pin both tag AND digest
+              tag: <version>@sha256:<digest> # ALWAYS pin both tag AND digest
             env:
               TZ: Europe/Paris
             securityContext:
@@ -105,7 +105,7 @@ spec:
         hostnames:
           - <app>.diaoul.io
         parentRefs:
-          - name: envoy-internal           # or envoy-external
+          - name: envoy-internal # or envoy-external
             namespace: network
 ```
 
@@ -116,7 +116,7 @@ spec:
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ./externalsecret.yaml   # only if secrets exist
+  - ./externalsecret.yaml # only if secrets exist
   - ./helmrelease.yaml
 ```
 
@@ -126,10 +126,10 @@ resources:
 
 ### Gateways
 
-| Gateway | IP | Use for |
-|---|---|---|
+| Gateway          | IP          | Use for                                              |
+| ---------------- | ----------- | ---------------------------------------------------- |
 | `envoy-external` | `10.44.0.1` | Publicly accessible services (via Cloudflare Tunnel) |
-| `envoy-internal` | `10.44.0.2` | LAN-only services |
+| `envoy-internal` | `10.44.0.2` | LAN-only services                                    |
 
 Both gateways are in namespace `network`.
 
@@ -150,7 +150,7 @@ metadata:
   name: <app>
 spec:
   parentRefs:
-    - name: envoy-internal          # or envoy-external
+    - name: envoy-internal # or envoy-external
       namespace: network
   hostnames:
     - <app>.diaoul.io
@@ -185,11 +185,12 @@ component in `ks.yaml` and set:
 
 ```yaml
 substitute:
-  APP: <app>          # Used as PVC name and kopiur resource names
-  CAPACITY: 5Gi       # PVC size (default if omitted)
+  APP: <app> # Used as PVC name and kopiur resource names
+  CAPACITY: 5Gi # PVC size (default if omitted)
 ```
 
 The component creates:
+
 - A `PersistentVolumeClaim` named `<app>` using `ceph-block` StorageClass, populated
   from a `Restore`
 - A `SnapshotPolicy` + `SnapshotSchedule` (snapshot every 3 hours to the NAS via kopiur/Kopia)
@@ -244,6 +245,7 @@ drift risk and maintenance for no security gain.
 
 Add one only when a workload holds a **network capability the rest of the cluster
 should not be able to borrow**, and state which one in a comment on the policy:
+
 - it fetches arbitrary URLs on request, so it doubles as an open proxy (SSRF,
   egress laundering)
 - it holds credentials or privileges that make it worth pivoting through
@@ -257,6 +259,7 @@ app, and it keeps the diff readable. Every CIDR is site-specific — see
 `network_mtu_topology` / the VLAN map before copying one from upstream.
 
 Existing policies, all justified under that test — do not delete as drift:
+
 - `actions-runner-system/.../runners/home-ops/networkpolicy.yaml` — the runner
   keeps cluster-admin and `os:admin` and executes fork PRs; fenced off the LAN
 - `default/searxng/app/ciliumnetworkpolicy.yaml` — unauthenticated and fetches
