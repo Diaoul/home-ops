@@ -35,7 +35,7 @@ only the user has a token that can write to Bitwarden.
    and `openssl rand -hex 32` for each one that is only random.
 
    ```yaml
-   APP_SECRET_KEY: ''
+   APP_SECRET_KEY: ""
    ```
 
 The Bitwarden name is unique in the project: if two namespaces need a Secret of the same name,
@@ -49,6 +49,7 @@ Store it once and extract it from both `ExternalSecret`s. With a template, the S
 the keys the template lists:
 
 ```yaml
+spec:
   target:
     template:
       data:

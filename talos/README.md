@@ -27,13 +27,13 @@ under `data:` in `topf.yaml` and are reachable as `.Data.<key>`.
 
 ## What is and is not committed
 
-| Path | Committed | Note |
-|---|---|---|
-| `topf.yaml`, `schematic.yaml`, `all/`, `control-plane/` | yes | no secrets |
-| `bitwarden.key` | no | Bitwarden access token, read-only on the `Talos` project |
-| `talosconfig` | no | generated with `just talos talosconfig` |
-| `rendered/` | no | plaintext machine configs, `just talos render` |
-| `images/` | no | downloaded installer ISOs |
+| Path                                                    | Committed | Note                                                     |
+| ------------------------------------------------------- | --------- | -------------------------------------------------------- |
+| `topf.yaml`, `schematic.yaml`, `all/`, `control-plane/` | yes       | no secrets                                               |
+| `bitwarden.key`                                         | no        | Bitwarden access token, read-only on the `Talos` project |
+| `talosconfig`                                           | no        | generated with `just talos talosconfig`                  |
+| `rendered/`                                             | no        | plaintext machine configs, `just talos render`           |
+| `images/`                                               | no        | downloaded installer ISOs                                |
 
 ## Secrets bundle
 
