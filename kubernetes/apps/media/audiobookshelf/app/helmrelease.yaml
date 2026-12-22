@@ -19,11 +19,24 @@ spec:
             runAsGroup: 568
             fsGroup: 568
             fsGroupChangePolicy: OnRootMismatch
-        containers:
-          app:
-            image:
+        initContainers:
+          # v3 rewrites its base path into .next at startup; the image's copy is read-only here.
+          seed-client:
+            image: &image
               repository: ghcr.io/advplyr/audiobookshelf
               tag: 3.0.0@sha256:fa87af8f53744247b52ccefbfa7a99e825eb561acad2012e41fe562387db97ef
+            command:
+              - cp
+              - -R
+              - /app/client-react/.next/.
+              - /client/
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+        containers:
+          app:
+            image: *image
             env:
               AUDIOBOOKSHELF_UID: 568
               AUDIOBOOKSHELF_GID: 568
@@ -43,10 +56,7 @@ spec:
                   timeoutSeconds: 5
                   failureThreshold: 3
               readiness: *probes
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities: {drop: ["ALL"]}
+            securityContext: *securityContext
             resources:
               requests:
                 cpu: 100m
@@ -72,6 +82,14 @@ spec:
         existingClaim: audiobookshelf-cache
         globalMounts:
           - path: /config/metadata/cache
+      client:
+        type: emptyDir
+        advancedMounts:
+          audiobookshelf:
+            seed-client:
+              - path: /client
+            app:
+              - path: /app/client-react/.next
       cache:
         type: emptyDir
         globalMounts:
