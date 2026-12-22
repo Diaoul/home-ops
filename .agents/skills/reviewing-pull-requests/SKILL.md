@@ -231,7 +231,7 @@ since a chart adds what the values never mention:
   verified and what to look at after the merge.
 - Don't redo what the pull request's checks prove; a failing one is
   reported by its name, not rediscovered. `Validate - Manifests` runs
-  kubeconform, the check for committed Secrets, yamllint, yamlfmt and
+  kubeconform, the check for committed Secrets, yamllint, oxfmt and
   `flate test all`, so schemas, formatting and whether every
   HelmRelease renders are settled. `Image Pull - Success` means a cluster
   node pulled every changed image (`talosctl image pull`), so the tag,

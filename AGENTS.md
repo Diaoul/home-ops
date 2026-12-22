@@ -70,10 +70,10 @@ YAML: if nothing is lost, it should not exist.
 
 ## YAML
 
-yamlfmt (`.yamlfmt.yaml`) formats staged YAML in a lefthook pre-commit hook. Quote a string
-only when YAML would misparse it: boolean or number lookalikes (`"true"`, `"9090"`), `""`,
-values starting with `@` or `*`, PromQL/LogQL. yamlfmt cannot drop needless quotes, so write
-new files without them.
+oxfmt (`.oxfmtrc.json`) formats staged YAML, JSON, Markdown and TOML in a lefthook pre-commit
+hook, and `just validate` checks the same files. Quote a string only when YAML would misparse
+it: boolean or number lookalikes (`"true"`, `"9090"`), `""`, values starting with `@` or `*`,
+PromQL/LogQL. oxfmt cannot drop needless quotes, so write new files without them.
 
 ## Validation
 
