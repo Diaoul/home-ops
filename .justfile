@@ -27,7 +27,7 @@ validate:
     bash scripts/renovate-sensitive.sh
     zizmor --offline .github/workflows
     yamllint .
-    yamlfmt -lint "**/*.yaml"
+    oxfmt --check .
     flate test all --path kubernetes
 
 hold pr:

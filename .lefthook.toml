@@ -10,8 +10,7 @@ done
 glob = ["*.just", ".justfile"]
 stage_fixed = true
 
-[pre-commit.commands.format-yaml]
-run = "yamlfmt {staged_files}"
-glob = ["*.yaml"]
+[pre-commit.commands.format]
+run = "oxfmt {staged_files}"
+glob = ["*.yaml", "*.yml", "*.json", "*.json5", "*.jsonc", "*.md", "*.toml"]
 stage_fixed = true
-
