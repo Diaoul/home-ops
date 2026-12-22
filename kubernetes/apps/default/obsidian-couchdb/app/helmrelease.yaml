@@ -59,7 +59,7 @@ spec:
         hostnames:
           - obsidian.diaoul.io
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-external
             namespace: network
     persistence:
       config:
