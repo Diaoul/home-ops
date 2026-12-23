@@ -19,6 +19,12 @@ spec:
         - profile
         - email
         - groups_name
+    - group: guests
+      scopes:
+        - openid
+        - profile
+        - email
+        - groups_name
   preferShortUsername: true
   strictRedirectUrl: true
   disableConsentPrompt: true
