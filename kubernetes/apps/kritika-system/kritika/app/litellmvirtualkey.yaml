@@ -9,7 +9,7 @@ spec:
   budgetDuration: 30d
   keyAlias: kritika
   models:
-    - deepseek-v4-1-flash-1017-openrouter
+    - deepseek-v4-1-flash-1214-openrouter
     - minimax-m3-1-flash-openrouter
     - voyage-code-4-openrouter
   proxyRef: litellm

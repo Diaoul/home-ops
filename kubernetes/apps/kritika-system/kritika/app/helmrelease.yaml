@@ -23,13 +23,13 @@ spec:
           rolesClaim: kritika_role
           roleMappingExpr: '"admin" in roles ? "admin" : ""'
       review:
-        model: litellm/deepseek-v4-1-flash-1017-openrouter
+        model: litellm/deepseek-v4-1-flash-1214-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
         effort: low
         approve: true
         agents:
           - name: thorough
-            model: litellm/deepseek-v4-1-flash-1017-openrouter
+            model: litellm/deepseek-v4-1-flash-1214-openrouter
             fallback: litellm/minimax-m3-1-flash-openrouter
             effort: medium
             when:
@@ -38,7 +38,7 @@ spec:
       agent:
         steps: 30
       confidence:
-        model: litellm/deepseek-v4-1-flash-1017-openrouter
+        model: litellm/deepseek-v4-1-flash-1214-openrouter
         fallback: litellm/minimax-m3-1-flash-openrouter
       embedding:
         model: litellm/voyage-code-4-openrouter
@@ -60,9 +60,9 @@ spec:
           apiKey: { env: KRITIKA_LITELLM_API_KEY }
           headers:
             x-litellm-session-id: "{session}"
-          # OpenRouter's off-peak list prices; DeepSeek doubles on weekdays 01:00-04:00 and 06:00-10:00 UTC.
+          # OpenRouter's listed prices, its cheapest provider's; ZDR routing often costs more (LiteLLM records the bill).
           pricing:
-            deepseek-v4-1-flash-1017-openrouter: { input: 0.15, output: 0.6, cacheRead: 0.003 }
+            deepseek-v4-1-flash-1214-openrouter: { input: 0.034, output: 0.46, cacheRead: 0.009 }
             minimax-m3-1-flash-openrouter: { input: 0.15, output: 0.6, cacheRead: 0.015 }
       egress:
         allow:
