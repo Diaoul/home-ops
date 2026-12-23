@@ -20,3 +20,23 @@ spec:
               {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B in 24 hours
           labels:
             severity: warning
+        - alert: TrackerRatioGap
+          expr: |-
+            qbittorrent_tracker_downloaded_bytes{tracker_name!~"Public|No tracker"}
+              - qbittorrent_tracker_uploaded_bytes > 40e9
+          for: 15m
+          annotations:
+            summary: >-
+              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded
+          labels:
+            severity: warning
+        - alert: TrackerRatioGap
+          expr: |-
+            qbittorrent_tracker_downloaded_bytes{tracker_name!~"Public|No tracker"}
+              - qbittorrent_tracker_uploaded_bytes > 55e9
+          for: 15m
+          annotations:
+            summary: >-
+              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded
+          labels:
+            severity: critical
