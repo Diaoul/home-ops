@@ -27,6 +27,8 @@ spec:
               repository: ghcr.io/home-operations/prowlarr
               tag: 3.2.1.5871@sha256:7c632a95c5a5d131c7df5a448eb022b7d4c0634836bea2196efae24fbdce16dc
             env:
+              # Some indexers abort Prowlarr's HTTP/2 requests
+              DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP2SUPPORT: "0"
               PROWLARR__AUTH__METHOD: External
               PROWLARR__AUTH__REQUIRED: Enabled
               TZ: Europe/Paris
