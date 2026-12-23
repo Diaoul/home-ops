@@ -49,9 +49,7 @@
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:recyclarr.dev)",
       "WebFetch(domain:rook.io)",
-      "WebFetch(domain:torrentleech.org)",
       "WebFetch(domain:trash-guides.info)",
-      "WebFetch(domain:wiki.torrentleech.org)",
       "WebFetch(domain:www.authelia.com)",
       "WebFetch(domain:www.talos.dev)",
       "WebSearch"
