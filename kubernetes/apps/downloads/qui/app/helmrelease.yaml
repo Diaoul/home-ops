@@ -27,6 +27,8 @@ spec:
               repository: ghcr.io/autobrr/qui
               tag: v1.40.0@sha256:5f84882afaa8ae814b9284355a9dc9858c56b10b5eed0bf174ac8d9143a673d8
             env:
+              QUI__METRICS_ENABLED: true
+              QUI__METRICS_HOST: 0.0.0.0
               QUI__OIDC_ENABLED: true
               QUI__OIDC_ISSUER: https://idm.diaoul.io/oauth2/openid/qui
               QUI__OIDC_REDIRECT_URL: https://qui.diaoul.io/api/auth/oidc/callback
@@ -63,6 +65,12 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: 9074
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
     route:
       app:
         hostnames:
