@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: qui
+spec:
+  groups:
+    - name: qui.rules
+      rules:
+        - alert: TrackerDownloadHigh
+          expr: |-
+            (
+              qbittorrent_tracker_downloaded_bytes
+                - min_over_time(qbittorrent_tracker_downloaded_bytes[24h])
+            ) > 20e9
+          for: 5m
+          annotations:
+            summary: >-
+              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B in 24 hours
+          labels:
+            severity: warning
