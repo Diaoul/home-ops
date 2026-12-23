@@ -3,6 +3,7 @@ set shell := ['bash', '-euo', 'pipefail', '-c']
 set script-interpreter := ['bash', '-euo', 'pipefail']
 
 host := 'singularity.milkyway'
+ssh_opts := env('NAS_SSH_OPTS', '')
 containers := '/volume1/containers'
 
 [private]
@@ -14,12 +15,12 @@ upgrade: upgrade-packages upgrade-containers
 
 [doc('Upgrade all DSM packages that have an update')]
 upgrade-packages:
-    ssh {{ host }} 'sudo -n /usr/syno/bin/synopkg upgradeall'
+    ssh {{ ssh_opts }} {{ host }} 'sudo -n /usr/syno/bin/synopkg upgradeall'
 
 [doc('Pull and recreate Container Manager projects (default: all)')]
 [script]
 upgrade-containers *projects:
-    ssh {{ host }} 'bash -s' -- {{ projects }} <<'EOF'
+    ssh {{ ssh_opts }} {{ host }} 'bash -s' -- {{ projects }} <<'EOF'
     set -euo pipefail
     docker=/usr/local/bin/docker
     cd {{ containers }}
