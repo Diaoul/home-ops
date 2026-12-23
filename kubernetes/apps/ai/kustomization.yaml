@@ -16,4 +16,5 @@ resources:
   - ./hermes/ks.yaml
   - ./hindsight/ks.yaml
   - ./observability-mcp/ks.yaml
+  - ./qui-mcp/ks.yaml
   - ./unifi-mcp/ks.yaml

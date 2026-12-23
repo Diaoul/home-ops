@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: qui-mcp
+spec:
+  alias: qui
+  proxyRef: litellm
+  transport: http
+  url: http://qui.downloads.svc.cluster.local:7476/api/mcp
+  authType: api_key
+  authTokenRef:
+    name: qui-mcp
+    key: QUI_API_KEY
