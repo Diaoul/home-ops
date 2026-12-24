@@ -22,11 +22,11 @@ kustomize = "latest"
 kubectl = "1.38.0"
 yq = "latest"
 "aqua:zizmorcore/zizmor" = "latest"
-talos = "1.14.8"
+talos = "1.15.0"
 kubeconform = "0.8.0"
 "github:home-operations/flate" = "0.8.2"
 crane = "0.22.1"
-"github:postfinance/topf" = "0.6.2"
+"github:postfinance/topf" = "0.7.0"
 # python makes uv use mise's interpreter, not Arch's /usr/bin/python, which pacman
 # removes on a minor upgrade. 3.14 is the newest controller Python ansible-core supports.
 "pypi:ansible" = { version = "15.1.0", expose = ["ansible-core", "ansible-lint"], python = "3.14" }

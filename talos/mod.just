@@ -62,17 +62,17 @@ reboot-node node:
 render:
     topf render --output ./rendered
 
-# --full=false wipes only STATE and EPHEMERAL; topf defaults to the whole disk.
+# topf wipes the whole system disk and shuts the node down by default.
 [confirm("This will destroy the cluster and wipe STATE + EPHEMERAL on ALL nodes — continue? [y/N]")]
 [doc('Reset all nodes back to maintenance mode (DESTRUCTIVE)')]
 reset:
-    topf reset --full=false --confirm=false
+    topf reset --system-labels-to-wipe STATE,EPHEMERAL --reboot=true --confirm=false
 
 [confirm("This will wipe STATE + EPHEMERAL on the node — continue? [y/N]")]
 [doc('Reset a single node back to maintenance mode (DESTRUCTIVE)')]
 reset-node node:
     just talos node-ip {{ node }} > /dev/null
-    topf reset --nodes-filter "^{{ node }}$" --full=false --confirm=false
+    topf reset --nodes-filter "^{{ node }}$" --system-labels-to-wipe STATE,EPHEMERAL --reboot=true --confirm=false
 
 [doc('Shutdown a node')]
 shutdown-node node:
