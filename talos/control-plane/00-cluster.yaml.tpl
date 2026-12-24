@@ -1,4 +1,17 @@
 ---
+{{- /* Talos 1.14 rejects EtcdMemberConfig, 1.15 rejects it next to .cluster.etcd. */}}
+{{- if semverCompare ">= 1.15.0-0" (.Node.RuntimeData.TalosVersion | default .TalosVersion) }}
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+extraArgs:
+  listen-metrics-urls: http://0.0.0.0:2381
+  # Raised: slow WAL fsync on the SATA SSDs spikes past the 100ms default,
+  # causing spurious leader elections.
+  heartbeat-interval: "250"
+  election-timeout: "2500"
+advertisedSubnets:
+  - {{ .Data.nodeCIDR }}
+{{- else }}
 cluster:
   etcd:
     extraArgs:
@@ -9,6 +22,7 @@ cluster:
       election-timeout: "2500"
     advertisedSubnets:
       - {{ .Data.nodeCIDR }}
+{{- end }}
 ---
 # Allow scheduling on control-plane nodes
 apiVersion: v1alpha1
