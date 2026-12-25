@@ -10,12 +10,31 @@ spec:
     kind: OCIRepository
     name: external-secrets
   values:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 128Mi
+      limits:
+        memory: 256Mi
     serviceMonitor:
       enabled: true
+    certController:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          memory: 256Mi
     webhook:
       replicaCount: 2
       podDisruptionBudget:
         enabled: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 256Mi
+        limits:
+          memory: 512Mi
     bitwarden-sdk-server:
       enabled: true
       deploymentAnnotations:
@@ -23,6 +42,12 @@ spec:
       image:
         tls:
           secretName: bitwarden-sdk-server
+      resources:
+        requests:
+          cpu: 20m
+          memory: 64Mi
+        limits:
+          memory: 128Mi
       securityContext:
         allowPrivilegeEscalation: false
         readOnlyRootFilesystem: true
