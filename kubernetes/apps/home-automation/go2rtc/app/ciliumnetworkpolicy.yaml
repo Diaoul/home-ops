@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+# Serves every camera stream with no login, and its API returns the UniFi Protect stream
+# tokens: only Frigate may reach it, over RTSP.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: go2rtc
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: go2rtc
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: frigate
+      toPorts:
+        - ports:
+            - port: "554"
+              protocol: TCP
