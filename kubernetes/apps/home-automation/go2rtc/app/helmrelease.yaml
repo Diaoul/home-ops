@@ -33,7 +33,7 @@ spec:
                 spec:
                   httpGet:
                     path: /
-                    port: &port 80
+                    port: 80
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
@@ -51,30 +51,9 @@ spec:
                 memory: 512Mi
     service:
       app:
-        type: LoadBalancer
-        annotations:
-          coredns.io/hostname: go2rtc.diaoul.io
-          lbipam.cilium.io/ips: 10.44.0.24
         ports:
-          http:
-            primary: true
-            port: *port
           rtsp:
             port: 554
-          webrtc-tcp:
-            port: 8555
-            protocol: TCP
-          webrtc-udp:
-            port: 8555
-            protocol: UDP
-    route:
-      app:
-        enabled: true
-        hostnames:
-          - go2rtc.diaoul.io
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
     persistence:
       config:
         type: configMap
