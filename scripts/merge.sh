@@ -26,6 +26,7 @@ prs=$(gh pr list --state open --limit 200 \
               else "green" end
         )
     }] | sort_by(.number)')
+prs=$(jq --arg me "${me}" 'map(.external = (.author | IN("app/renovate", $me) | not))' <<<"${prs}")
 
 merged=0 approved=0 skipped=0 errors=0
 
@@ -41,11 +42,12 @@ while read -r pr; do
     else
         errors=$((errors + 1))
     fi
-done < <(jq -c '.[] | select(.approved and .checks == "green" and (.labels | index("hold") | not))' <<<"${prs}")
+done < <(jq -c '.[] | select(.approved and (.external | not) and .checks == "green" and (.labels | index("hold") | not))' <<<"${prs}")
 
-mapfile -t pending < <(jq -c '.[] | select((.approved | not) and (.labels | index("hold") | not))' <<<"${prs}")
+# Kritika's approval alone never merges an external PR.
+mapfile -t pending < <(jq -c '.[] | select((.external or (.approved | not)) and (.labels | index("hold") | not))' <<<"${prs}")
 held=$(jq '[.[] | select(.labels | index("hold"))] | length' <<<"${prs}")
-waiting=$(jq '[.[] | select(.approved and .checks != "green" and (.labels | index("hold") | not))] | length' <<<"${prs}")
+waiting=$(jq '[.[] | select(.approved and (.external | not) and .checks != "green" and (.labels | index("hold") | not))] | length' <<<"${prs}")
 
 kritika_verdict() {
     gh pr view "$1" --json comments \
@@ -65,7 +67,12 @@ for pr in "${pending[@]}"; do
     automerge=$(jq -r .automerge <<<"${pr}")
 
     clear
-    gum style --bold --border rounded --padding "0 1" \
+    border=()
+    if [[ "$(jq -r .external <<<"${pr}")" == true ]]; then
+        gum style --bold --foreground 15 --background 196 --padding "0 1" "EXTERNAL: read the diff before approving"
+        border=(--border-foreground 196)
+    fi
+    gum style --bold --border rounded --padding "0 1" "${border[@]}" \
         "#${number} $(jq -r .title <<<"${pr}")" \
         "$(jq -r '"by \(.author) · \(.labels | join(", ")) · \(.changedFiles) files +\(.additions) -\(.deletions)"' <<<"${pr}")" \
         "checks: ${checks} · auto-merge: $([[ "${automerge}" == true ]] && echo on || echo off)"
