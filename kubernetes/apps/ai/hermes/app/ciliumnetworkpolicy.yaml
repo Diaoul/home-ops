@@ -1,7 +1,8 @@
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
 # Hermes gives every signed-in account a shell and holds a LiteLLM key.
-# Ingress only through the gateway; egressDeny keeps that shell off the LAN.
+# Ingress only through the gateway. Egress is an allow-list, so that shell reaches the internet
+# but neither the LAN nor the apps in the cluster that need no login.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -10,8 +11,6 @@ spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: hermes
-  enableDefaultDeny:
-    egress: false
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -21,12 +20,60 @@ spec:
         - ports:
             - port: "9120"
               protocol: TCP
-  egressDeny:
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: litellm
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: hindsight
+            app.kubernetes.io/controller: hindsight
+      toPorts:
+        - ports:
+            - port: "8888"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: firecrawl
+            app.kubernetes.io/controller: api
+      toPorts:
+        - ports:
+            - port: "3002"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: searxng
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    # Kanidm's OIDC discovery: Cilium checks the gateway IP's backend port, not 443.
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: network
+            gateway.networking.k8s.io/gateway-name: envoy-external
+      toPorts:
+        - ports:
+            - port: "10443"
+              protocol: TCP
     - toCIDRSet:
-        - cidr: 10.0.0.0/8
+        - cidr: 0.0.0.0/0
           except:
-            - 10.42.0.0/16 # pods
-            - 10.43.0.0/16 # services
-    - toCIDR:
-        - 172.16.0.0/12
-        - 192.168.0.0/16
+            - 10.0.0.0/8
+            - 100.64.0.0/10
+            - 169.254.0.0/16
+            - 172.16.0.0/12
+            - 192.168.0.0/16
