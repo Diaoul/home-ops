@@ -202,11 +202,6 @@ radarr:
     # x265 (HD) on the HD profiles, [Optional] Golden Rule UHD blocks
     # x265 (no HDR/DV) on the UHD ones. Both auto-sync — nothing to declare.
     custom_formats:
-      # UHD Audio: no longer listed here. [Audio] Audio Formats (9d5acd8f1da78dfbae788182f7605200)
-      # is a `default: true` CF group in the guide, so its scores are applied
-      # automatically to UHD Bluray + WEB and FR-MULTi-VO-UHD. To opt out, add:
-      #   custom_format_groups:
-      #     skip: [9d5acd8f1da78dfbae788182f7605200]
       # Block FanSUB
       - trash_ids:
           - 02e48d30a176c91baf9e15de05e5dc6a # FanSUB
