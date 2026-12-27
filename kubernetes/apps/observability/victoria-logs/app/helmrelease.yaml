@@ -14,8 +14,9 @@ spec:
     global:
       image:
         registry: quay.io
-    retentionPeriod: 14d
     server:
+      retentionPeriod: 90d
+      retentionDiskSpaceUsage: 16GiB
       persistentVolume:
         enabled: true
         storageClassName: ceph-block
