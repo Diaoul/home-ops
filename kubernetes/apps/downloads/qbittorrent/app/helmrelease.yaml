@@ -71,7 +71,6 @@ spec:
               tag: v4.0.0@sha256:5e5e4120f4077afef702f5f406f255284bc5b34836fc789d62eba9b0a2fb44f9
             env:
               PROTON_GATEWAY: 10.2.0.1
-              QBIT_ADDR: http://localhost:8080
               OPN_INTERFACE_ADDR: https://opnsense.milkyway
               OPN_PROTON_ALIAS_NAME: torrent_port
               SSL_CERT_FILE: /etc/ssl/milkyway/ca.crt
