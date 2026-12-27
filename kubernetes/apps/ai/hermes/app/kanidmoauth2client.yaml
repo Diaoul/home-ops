@@ -20,7 +20,7 @@ spec:
         - openid
         - profile
         - email
-    - group: hermes
+    - group: hermes_users
       scopes:
         - openid
         - profile

@@ -34,7 +34,8 @@ spec:
 apiVersion: kaniop.rs/v1beta1
 kind: KanidmGroup
 metadata:
-  name: hermes
+  name: hermes-users
 spec:
   kanidmRef:
     name: kanidm
+  kanidmName: hermes_users
