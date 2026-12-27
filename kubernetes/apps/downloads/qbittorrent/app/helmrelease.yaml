@@ -82,10 +82,13 @@ spec:
             probes:
               liveness:
                 enabled: true
+                port: &qbopPort 4567
               readiness:
                 enabled: true
+                port: *qbopPort
               startup:
                 enabled: true
+                port: *qbopPort
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -103,7 +106,7 @@ spec:
             primary: true
             port: *port
           qbop:
-            port: &qbopPort 4567
+            port: *qbopPort
     route:
       app:
         hostnames:
