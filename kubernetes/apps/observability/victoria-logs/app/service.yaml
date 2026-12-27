@@ -8,6 +8,8 @@ metadata:
     lbipam.cilium.io/ips: 10.44.0.9
 spec:
   type: LoadBalancer
+  # Node ports ignore loadBalancerSourceRanges
+  allocateLoadBalancerNodePorts: false
   loadBalancerSourceRanges:
     - 10.0.3.1/32
   selector:
