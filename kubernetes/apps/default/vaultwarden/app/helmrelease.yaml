@@ -29,6 +29,8 @@ spec:
             env:
               DOMAIN: https://vaultwarden.diaoul.io
               TZ: Europe/Paris
+              IP_HEADER: X-Forwarded-For
+              IP_HEADER_TRUSTED_PROXIES: 10.42.0.0/16
               SIGNUPS_ALLOWED: false
               WEBSOCKET_ENABLED: true
               SMTP_HOST: 10.0.3.1
