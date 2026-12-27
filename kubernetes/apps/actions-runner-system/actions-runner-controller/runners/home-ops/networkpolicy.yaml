@@ -1,7 +1,6 @@
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
-# Fences the GitHub Actions runner off the LAN. It is the only network policy in
-# the cluster; see the exception noted in CLAUDE.md.
+# Fences the GitHub Actions runner off the LAN.
 #
 # Structure follows onedr0p/home-ops, but every CIDR here is site-specific and
 # does not transfer: upstream's nodes are 192.168.42.0/24 and its policy denies
