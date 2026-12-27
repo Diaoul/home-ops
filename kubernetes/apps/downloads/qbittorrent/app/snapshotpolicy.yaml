@@ -1,0 +1,38 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: qbittorrent-qbop
+spec:
+  credentialProjection:
+    enabled: true
+  mover:
+    cache:
+      capacity: 1Gi
+      mode: Ephemeral
+      storageClassName: miroir-local
+    securityContext:
+      runAsUser: 568
+      runAsGroup: 568
+  repository:
+    kind: ClusterRepository
+    name: nas
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 4
+  sources:
+    - pvc:
+        name: qbittorrent-qbop
+  verification:
+    deep:
+      capacity: 1Gi
+      storageClassName: miroir-local
+      schedule:
+        cron: H 5 1 * *
+    quick:
+      schedule:
+        cron: H 3 * * *
+  volumeSnapshotClassName: ceph-block
