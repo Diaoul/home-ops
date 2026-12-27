@@ -44,3 +44,18 @@ spec:
               CPU package on {{ $labels.instance }} is thermally throttling at {{ $value | printf "%.1f" }} events/s
           labels:
             severity: critical
+
+        # The chart's memory alert only knows Linux metric names, the router runs FreeBSD
+        - alert: RouterMemoryPressure
+          expr: |-
+            (
+              1 - (node_memory_free_bytes{instance="opnsense.milkyway"} + node_memory_inactive_bytes)
+                / node_memory_size_bytes > 0.75
+            )
+            or (node_memory_swap_used_bytes{instance="opnsense.milkyway"} > 1024 ^ 3)
+          for: 1h
+          annotations:
+            summary: >-
+              {{ $labels.instance }} has been short of memory for an hour, look for a process that keeps growing
+          labels:
+            severity: warning

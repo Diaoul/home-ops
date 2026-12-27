@@ -8,6 +8,11 @@ spec:
   staticConfigs:
     - targets:
         - singularity.milkyway:9100
+    # opnsense.milkyway resolves to every address of the router
+    - targets:
+        - 10.0.3.1:9100
+      labels:
+        instance: opnsense.milkyway
   metricsPath: /metrics
   relabelings:
     - action: replace
