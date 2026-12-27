@@ -48,16 +48,17 @@ For a new cluster with new keys, replace the value in Bitwarden with the output 
 
 ## Adding or renumbering a node
 
-Node IPs are hardcoded in one place outside `talos/`: the GitHub Actions runner's
-CiliumNetworkPolicy at
-`kubernetes/apps/actions-runner-system/actions-runner-controller/runners/home-ops/networkpolicy.yaml`
-excepts `10.0.3.24/29` (`10.0.3.24`–`10.0.3.31`) so the runner can reach the Talos
-API for `talosctl image pull`. The range is tighter than the `10.0.3.0/24` SERVER
-VLAN on purpose — the NAS shares that VLAN and is intentionally out of reach.
+Node IPs are hardcoded in two places outside `talos/`:
 
-A node outside `.24`–`.31` makes the `Image Pull` workflow hang and time out
-against that node rather than fail with a useful error. Widen the `except` entry
-when you add one.
+- `NODES` in `.github/workflows/image-pull.yaml`, the nodes the `Image Pull`
+  workflow spreads its pulls over. A node missing from it gets no pulls; one that
+  no longer exists costs a failed attempt before the next node is tried.
+- The GitHub Actions runner's CiliumNetworkPolicy at
+  `kubernetes/apps/actions-runner-system/actions-runner-controller/runners/home-ops/networkpolicy.yaml`,
+  which excepts `10.0.3.24/29` (`10.0.3.24`–`10.0.3.31`) so the runner can reach the
+  Talos API for `talosctl image pull`. The range is tighter than the `10.0.3.0/24`
+  SERVER VLAN on purpose — the NAS shares that VLAN and is intentionally out of
+  reach. Widen the `except` entry when you add a node outside it.
 
 ## Resizing the system disk partitions
 
