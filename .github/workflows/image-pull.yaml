@@ -76,9 +76,20 @@ jobs:
             talosctl ${{ env.TALOSCTL_VERSION }}
 
       - name: Pull Image
+        shell: bash
         env:
           IMAGE: ${{ matrix.image }}
-        run: talosctl --nodes "$NODE" image pull "$IMAGE"
+          NODES: 10.0.3.24 10.0.3.25 10.0.3.26 10.0.3.27 10.0.3.28
+          OFFSET: ${{ strategy.job-index }}
+        run: |
+          read -ra nodes <<< "$NODES"
+          for attempt in 0 1 2; do
+            node=${nodes[(GITHUB_RUN_NUMBER + OFFSET + attempt) % ${#nodes[@]}]}
+            timeout 5m talosctl --nodes "$node" image pull "$IMAGE" && exit 0
+            echo "::warning::Pull of $IMAGE failed on $node"
+            sleep 15
+          done
+          exit 1
 
   success:
     if: ${{ !cancelled() }}
