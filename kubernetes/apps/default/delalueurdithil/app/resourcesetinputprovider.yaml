@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/fluxcd.controlplane.io/resourcesetinputprovider_v1.json
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSetInputProvider
+metadata:
+  name: delalueurdithil
+  annotations:
+    fluxcd.controlplane.io/reconcileEvery: 1h
+spec:
+  type: OCIArtifactTag
+  url: oci://ghcr.io/diaoul/delalueurdithil.fr
+  secretRef:
+    name: delalueurdithil-registry
+  filter:
+    semver: ">=0.1.0"
+    limit: 1

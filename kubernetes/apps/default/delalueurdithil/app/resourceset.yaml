@@ -1,0 +1,84 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/fluxcd.controlplane.io/resourceset_v1.json
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: delalueurdithil
+spec:
+  inputsFrom:
+    - kind: ResourceSetInputProvider
+      name: delalueurdithil
+  resources:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: delalueurdithil
+        namespace: default
+      spec:
+        chartRef:
+          kind: OCIRepository
+          name: app-template
+        interval: 1h
+        # The defaults in flux/cluster/ks.yaml do not reach a HelmRelease made by a ResourceSet.
+        maxHistory: 3
+        rollback:
+          cleanupOnFail: true
+        upgrade:
+          cleanupOnFail: true
+          strategy:
+            name: RemediateOnFailure
+          remediation:
+            remediateLastFailure: true
+            retries: 2
+        values:
+          controllers:
+            delalueurdithil:
+              replicas: 2
+              strategy: RollingUpdate
+              pod:
+                automountServiceAccountToken: false
+                imagePullSecrets:
+                  - name: delalueurdithil-registry
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 568
+                  runAsGroup: 568
+              containers:
+                app:
+                  image:
+                    repository: ghcr.io/diaoul/delalueurdithil.fr
+                    tag: << inputs.tag >>@<< inputs.digest >>
+                  probes:
+                    liveness: &probes
+                      enabled: true
+                      custom: true
+                      spec:
+                        httpGet:
+                          path: /health
+                          port: &port 8080
+                        initialDelaySeconds: 0
+                        periodSeconds: 10
+                        timeoutSeconds: 1
+                        failureThreshold: 3
+                    readiness: *probes
+                  securityContext:
+                    allowPrivilegeEscalation: false
+                    readOnlyRootFilesystem: true
+                    capabilities: { drop: ["ALL"] }
+                  resources:
+                    requests:
+                      cpu: 10m
+                    limits:
+                      memory: 64Mi
+          service:
+            app:
+              ports:
+                http:
+                  port: *port
+          route:
+            app:
+              hostnames:
+                - delalueurdithil.diaoul.io
+              parentRefs:
+                - name: envoy-internal
+                  namespace: network

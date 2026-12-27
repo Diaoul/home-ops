@@ -6,6 +6,7 @@ namespace: default
 components:
   - ../../components/common
 resources:
+  - ./delalueurdithil/ks.yaml
   - ./thelounge/ks.yaml
   - ./mealie/ks.yaml
   - ./miniflux/ks.yaml
