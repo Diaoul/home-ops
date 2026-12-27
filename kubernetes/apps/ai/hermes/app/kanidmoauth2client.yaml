@@ -15,7 +15,12 @@ spec:
     - https://hermes.diaoul.io/auth/callback
   # Every account admitted gets a shell in the pod.
   scopeMap:
-    - group: family
+    - group: admins
+      scopes:
+        - openid
+        - profile
+        - email
+    - group: hermes
       scopes:
         - openid
         - profile
