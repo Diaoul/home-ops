@@ -74,6 +74,7 @@ spec:
               QBIT_ADDR: http://localhost:8080
               OPN_INTERFACE_ADDR: https://opnsense.milkyway
               OPN_PROTON_ALIAS_NAME: torrent_port
+              SSL_CERT_FILE: /etc/ssl/milkyway/ca.crt
               WEB_AUTH_ENABLED: "false"
               TZ: Europe/Paris
             envFrom:
@@ -154,6 +155,14 @@ spec:
           qbittorrent:
             app:
               - path: /media
+      milkyway-ca:
+        type: configMap
+        name: milkyway-ca
+        advancedMounts:
+          qbittorrent:
+            qbop:
+              - path: /etc/ssl/milkyway
+                readOnly: true
       qbop:
         existingClaim: qbittorrent-qbop
         advancedMounts:
