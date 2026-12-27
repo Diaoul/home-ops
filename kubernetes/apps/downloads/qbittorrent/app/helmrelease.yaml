@@ -74,6 +74,7 @@ spec:
               OPN_INTERFACE_ADDR: https://opnsense.milkyway
               LOG_TO_STDOUT: "true"
               OPN_PROTON_ALIAS_NAME: torrent_port
+              REQUIRED_ATTEMPTS: "1"
               SSL_CERT_FILE: /etc/ssl/milkyway/ca.crt
               WEB_AUTH_ENABLED: "false"
               TZ: Europe/Paris
