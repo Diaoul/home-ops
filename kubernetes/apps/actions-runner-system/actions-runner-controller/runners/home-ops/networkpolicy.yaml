@@ -30,8 +30,8 @@ spec:
   egressDeny:
     - toCIDRSet:
         # Tighter than the 10.0.3.0/24 SERVER VLAN on purpose: the NAS shares that
-        # VLAN and stays out of reach. A node outside 10.0.3.24-31 makes the Image
-        # Pull workflow hang rather than fail usefully -- see talos/README.md.
+        # VLAN and stays out of reach. The Image Pull workflow cannot pull on a node
+        # outside 10.0.3.24-31 -- see talos/README.md.
         - cidr: 10.0.0.0/8
           except:
             - 10.42.0.0/16 # pods
