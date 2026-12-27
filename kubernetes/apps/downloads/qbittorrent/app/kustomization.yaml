@@ -6,5 +6,3 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./pvc.yaml
-  - ./snapshotpolicy.yaml
-  - ./snapshotschedule.yaml
