@@ -1,0 +1,21 @@
+---
+# The chart's own Service is headless, so it cannot be a LoadBalancer
+apiVersion: v1
+kind: Service
+metadata:
+  name: victoria-logs-syslog
+  annotations:
+    lbipam.cilium.io/ips: 10.44.0.9
+spec:
+  type: LoadBalancer
+  loadBalancerSourceRanges:
+    - 10.0.3.1/32
+  selector:
+    app: server
+    app.kubernetes.io/instance: victoria-logs
+    app.kubernetes.io/name: victoria-logs-single
+  ports:
+    - name: syslog-tcp
+      port: 5140
+      targetPort: syslog-tcp
+      protocol: TCP

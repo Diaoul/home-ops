@@ -1,0 +1,97 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: victoria-logs-alert
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: victoria-logs-alert
+  values:
+    global:
+      image:
+        registry: quay.io
+    serviceAccount:
+      automountToken: false
+    server:
+      fullnameOverride: victoria-logs-alert
+      datasource:
+        url: http://victoria-logs-server.observability.svc.cluster.local:9428
+      notifier:
+        alertmanager:
+          url: http://alertmanager-operated.observability.svc.cluster.local:9093
+      extraArgs:
+        external.url: https://victoria-logs.diaoul.io
+      podSecurityContext:
+        runAsNonRoot: true
+        runAsUser: 568
+        runAsGroup: 568
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 128Mi
+      config:
+        alerts:
+          groups:
+            - name: router
+              type: vlogs
+              interval: 1m
+              rules:
+                - alert: SuricataSevereAlert
+                  expr: >-
+                    _time:1h {app_name="suricata"} "\"event_type\":\"alert\""
+                    | unpack_json
+                    | filter (alert.severity:=1 or alert.metadata.signature_severity:~"Major|Critical")
+                      -alert.metadata.signature_severity:Informational
+                      -alert.signature:"ET DNS Query to a *.top domain"
+                    | stats by (src_ip, dest_ip, alert.signature) count() as hits
+                    | rename alert.signature as signature
+                  annotations:
+                    summary: "{{ $labels.signature }}: {{ $labels.src_ip }} to {{ $labels.dest_ip }}, {{ $value }} times in the last hour"
+                  labels:
+                    severity: critical
+                # Malware reading its server address from a public service scores as Informational or
+                # Minor, so only the volume gives it away
+                - alert: SuricataAbusedServiceVolume
+                  expr: >-
+                    _time:1h {app_name="suricata"} "ET TA_ABUSED_SERVICES"
+                    | unpack_json
+                    | filter event_type:=alert
+                    | stats by (src_ip) count() as hits
+                    | filter hits:>20
+                  annotations:
+                    summary: "{{ $labels.src_ip }} contacted services often abused by malware {{ $value }} times in the last hour"
+                  labels:
+                    severity: critical
+                # The UUID is the router's "block egress to known-bad IPs" rule
+                - alert: RouterBlockedKnownBadDestination
+                  expr: >-
+                    _time:1h {app_name="filterlog"} "eea3699f-bb23-41a3-8f69-961c6782f1eb"
+                    | extract "<_>,<_>,<_>,<_>,<interface>,<_>,<action>,<_>,<_>,<_>,<_>,<_>,<_>,<_>,<_>,<_>,<_>,<_>,<src_ip>,<dest_ip>,"
+                    | stats by (interface, src_ip, dest_ip) count() as hits
+                  annotations:
+                    summary: "{{ $labels.src_ip }} tried to reach the known-bad address {{ $labels.dest_ip }} {{ $value }} times in the last hour"
+                  labels:
+                    severity: critical
+                - alert: RouterLogsMissing
+                  expr: >-
+                    _time:15m {app_name="filterlog"}
+                    | stats count() as lines
+                    | filter lines:=0
+                  for: 5m
+                  annotations:
+                    summary: The router has sent no firewall logs for 15 minutes, so its security alerts are blind
+                  labels:
+                    severity: warning
+    serviceMonitor:
+      enabled: true

@@ -32,6 +32,11 @@ spec:
             namespace: network
       serviceMonitor:
         enabled: true
+      syslog:
+        tcp:
+          - name: syslog-tcp
+            value: :5140
+            streamFields: '["hostname","app_name"]'
     dashboards:
       enabled: true
       grafanaOperator:
