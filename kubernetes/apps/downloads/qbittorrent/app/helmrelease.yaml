@@ -68,7 +68,7 @@ spec:
           qbop:
             image:
               repository: ghcr.io/clajiness/qbop
-              tag: v4.0.1@sha256:eb2b3f29c1b2583a5f56ec3e07c3a687bf494bae4438edb6da311a025d3400b0
+              tag: v4.0.1@sha256:1b8e36bc06609493339221b2c6d8b7f05a23d87716d422519ddcb4297ab27c81
             env:
               PROTON_GATEWAY: 10.2.0.1
               QBIT_ADDR: http://localhost:8080
