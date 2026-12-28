@@ -169,6 +169,16 @@ radarr:
         name: FR-MULTi-VO-UHD
         reset_unmatched_scores:
           enabled: true
+      # FR-MULTi-VF-HD
+      - trash_id: 500ecc23572575511fd81893777d1e06 # [French MULTi.VF] HD Bluray + WEB
+        name: FR-MULTi-VF-HD
+        reset_unmatched_scores:
+          enabled: true
+      # FR-MULTi-VF-UHD
+      - trash_id: e64b266178c7f70e208f493f00e0e50a # [French MULTi.VF] UHD Bluray + WEB
+        name: FR-MULTi-VF-UHD
+        reset_unmatched_scores:
+          enabled: true
     # Custom Format Groups (opt-in). Groups flagged `default: true` in the guide
     # (Unwanted Formats, Streaming Services General, Golden Rule, HDR, and
     # [Audio] Audio Formats on the UHD profiles) are auto-synced — no entry needed.
@@ -210,6 +220,10 @@ radarr:
             score: -10000
           - name: FR-MULTi-VO-UHD
             score: -10000
+          - name: FR-MULTi-VF-HD
+            score: -10000
+          - name: FR-MULTi-VF-UHD
+            score: -10000
       # The guide's "prefer VFF over VFQ" scoring (French Audio Versions)
       - trash_ids:
           - 404c08fd0bd67f39b4d8e5709319094e # VFF
@@ -218,6 +232,10 @@ radarr:
           - name: FR-MULTi-VO-HD
             score: 101
           - name: FR-MULTi-VO-UHD
+            score: 101
+          - name: FR-MULTi-VF-HD
+            score: 101
+          - name: FR-MULTi-VF-UHD
             score: 101
       - trash_ids:
           - 4cafa20d5584f6ba1871d1b8941aa3cb # VOF
@@ -230,10 +248,18 @@ radarr:
             score: 0
           - name: FR-MULTi-VO-UHD
             score: 0
+          - name: FR-MULTi-VF-HD
+            score: 0
+          - name: FR-MULTi-VF-UHD
+            score: 0
       - trash_ids:
           - b6ace47331a1d3b77942fc18156f6df6 # VFQ
         assign_scores_to:
           - name: FR-MULTi-VO-HD
             score: -101
           - name: FR-MULTi-VO-UHD
+            score: -101
+          - name: FR-MULTi-VF-HD
+            score: -101
+          - name: FR-MULTi-VF-UHD
             score: -101
