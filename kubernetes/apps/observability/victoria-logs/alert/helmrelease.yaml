@@ -57,6 +57,7 @@ spec:
                         (alert.severity:=1 or alert.metadata.signature_severity:~"Major|Critical")
                         -alert.metadata.signature_severity:Informational
                         -alert.signature:"ET DNS Query to a *.top domain"
+                        -alert.signature:~"^ET CINS "
                       )
                     | stats by (src_ip, dest_ip, alert.signature) count() as hits
                     | rename alert.signature as signature
