@@ -8,7 +8,7 @@ spec:
   alias: ha_mcp
   proxyRef: litellm
   workload:
-    image: ghcr.io/homeassistant-ai/ha-mcp:10.0.0@sha256:887d30844fd634ac8c3204957e3f9d84c3587c62d35bdcbcd2547b51824b9aec
+    image: ghcr.io/homeassistant-ai/ha-mcp:10.0.1@sha256:c0ecf6c80c7dacdbd710aec2907679a1d66f49818835dcf79369543b7b9bfe5d
     port: 8086
     command:
       - ha-mcp-web
