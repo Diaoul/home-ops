@@ -36,6 +36,14 @@ sonarr:
         name: FR-MULTi-VO-WEB-2160p
         reset_unmatched_scores:
           enabled: true
+      - trash_id: 58e8dc75731040612dd6f4ac0676bfd7 # [French MULTi.VF] HD Bluray + WEB (1080p)
+        name: FR-MULTi-VF-WEB-1080p
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 68c8b82ad2b7ea1941fce71eb56421c3 # [French MULTi.VF] UHD Bluray + WEB (2160p)
+        name: FR-MULTi-VF-WEB-2160p
+        reset_unmatched_scores:
+          enabled: true
       - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
         name: Remux-1080p - Anime
         reset_unmatched_scores:
@@ -73,6 +81,10 @@ sonarr:
             score: -10000
           - name: FR-MULTi-VO-WEB-2160p
             score: -10000
+          - name: FR-MULTi-VF-WEB-1080p
+            score: -10000
+          - name: FR-MULTi-VF-WEB-2160p
+            score: -10000
       # TRaSH French Audio Versions scores: VFF/VF2 over VFQ
       - trash_ids:
           - 2c29a39a4fdfd6d258799bc4c09731b9 # VFF
@@ -81,6 +93,10 @@ sonarr:
           - name: FR-MULTi-VO-WEB-1080p
             score: 101
           - name: FR-MULTi-VO-WEB-2160p
+            score: 101
+          - name: FR-MULTi-VF-WEB-1080p
+            score: 101
+          - name: FR-MULTi-VF-WEB-2160p
             score: 101
       - trash_ids:
           - 7ae924ee9b2f39df3283c6c0beb8a2aa # VOF
@@ -93,12 +109,20 @@ sonarr:
             score: 0
           - name: FR-MULTi-VO-WEB-2160p
             score: 0
+          - name: FR-MULTi-VF-WEB-1080p
+            score: 0
+          - name: FR-MULTi-VF-WEB-2160p
+            score: 0
       - trash_ids:
           - 7a7f4e4f58bd1058440236d033a90b67 # VFQ
         assign_scores_to:
           - name: FR-MULTi-VO-WEB-1080p
             score: -101
           - name: FR-MULTi-VO-WEB-2160p
+            score: -101
+          - name: FR-MULTi-VF-WEB-1080p
+            score: -101
+          - name: FR-MULTi-VF-WEB-2160p
             score: -101
       - trash_ids:
           - 026d5aadd1a6b4e550b134cb6c72b3ca # Uncensored
