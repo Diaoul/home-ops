@@ -59,3 +59,17 @@ spec:
     # rx_flow_control_xon+xoff exactly); real loss shows on eno1, still alerting
     - name: device
       value: bond0
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/observability.giantswarm.io/silence_v1alpha2.json
+apiVersion: observability.giantswarm.io/v1alpha2
+kind: Silence
+metadata:
+  name: ceph-node-network-router
+spec:
+  matchers:
+    # Rook's rules match every node-exporter target, Ceph node or not
+    - name: alertname
+      value: CephNodeNetworkPacket(Drops|Errors)
+      matchType: "=~"
+    - name: instance
+      value: opnsense.milkyway
