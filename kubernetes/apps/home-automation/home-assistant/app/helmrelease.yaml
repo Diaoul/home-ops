@@ -102,6 +102,10 @@ spec:
     persistence:
       config:
         existingClaim: home-assistant
+        globalMounts:
+          - path: /config
+          - path: /media
+            subPath: media
       # entrypoint.sh does `uv venv --allow-existing` against this cache, so it never
       # reconciles against the image's own package versions. When a home-assistant bump
       # changes a hard dependency pin (e.g. aiohttp), this PVC must be wiped by hand or
