@@ -29,6 +29,7 @@ spec:
             env:
               TZ: Europe/Paris
               SEARXNG_BASE_URL: https://search.diaoul.io
+              SEARXNG_CONTACT_URL: https://github.com/Diaoul/home-ops
               SEARXNG_PORT: &httpPort 8080
               SEARXNG_VALKEY_URL: redis://searxng-dragonfly.default.svc.cluster.local:6379
             envFrom:
