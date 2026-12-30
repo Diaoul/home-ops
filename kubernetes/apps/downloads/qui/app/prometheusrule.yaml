@@ -8,23 +8,38 @@ spec:
   groups:
     - name: qui.rules
       rules:
-        - alert: TrackerRatioGap
+        # The gauges lose a torrent's bytes when it is deleted, so only their increases are summed.
+        - record: tracker_name:qbittorrent_tracker_ratio_gap_bytes:sum14d
           expr: |-
-            qbittorrent_tracker_downloaded_bytes{tracker_name!~"Public|No tracker"}
-              - qbittorrent_tracker_uploaded_bytes > 40e9
+            sum by (tracker_name) (
+              sum_over_time(
+                clamp_min(
+                  qbittorrent_tracker_downloaded_bytes{tracker_name!~"Public|No tracker"}
+                    - qbittorrent_tracker_downloaded_bytes offset 5m,
+                  0
+                )[14d:5m]
+              )
+              - sum_over_time(
+                clamp_min(
+                  qbittorrent_tracker_uploaded_bytes{tracker_name!~"Public|No tracker"}
+                    - qbittorrent_tracker_uploaded_bytes offset 5m,
+                  0
+                )[14d:5m]
+              )
+            )
+        - alert: TrackerRatioGap
+          expr: tracker_name:qbittorrent_tracker_ratio_gap_bytes:sum14d > 40e9
           for: 15m
           annotations:
             summary: >-
-              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded
+              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded in 14 days
           labels:
             severity: warning
         - alert: TrackerRatioGap
-          expr: |-
-            qbittorrent_tracker_downloaded_bytes{tracker_name!~"Public|No tracker"}
-              - qbittorrent_tracker_uploaded_bytes > 55e9
+          expr: tracker_name:qbittorrent_tracker_ratio_gap_bytes:sum14d > 55e9
           for: 15m
           annotations:
             summary: >-
-              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded
+              {{ $labels.tracker_name }} downloaded {{ $value | humanize }}B more than it uploaded in 14 days
           labels:
             severity: critical
