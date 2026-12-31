@@ -26,7 +26,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11.995@sha256:8079ed3dcf5bbb4742f63d1e416a53b3a12a5ea596004f050f26f6fb13a8eba9
+              tag: 2.11.997@sha256:bce2d3256e07fc9a8c446d98de2edb8ee02c00808b3913ca75a73cda561dc546
             # The default harness runs every role in one container, including a prefetch worker
             # that strands jobs without RabbitMQ; these are the package's `*:production` scripts.
             args:
@@ -191,7 +191,7 @@ spec:
           app:
             image:
               repository: ghcr.io/firecrawl/nuq-postgres
-              tag: latest@sha256:c2e33ff3b8d462800132cb4d9d00ea0069fb046784a85b471293931386b35fc5
+              tag: latest@sha256:2f94aba07125fde1308de08cec41f65b2cc7dd374b6b8998b9b2b1bd25f3dbd0
             # The image's nuq.sql sizes WAL for production through ALTER SYSTEM: a write burst
             # outgrows the memory limit and the emptyDir. Command-line settings take precedence.
             args:
