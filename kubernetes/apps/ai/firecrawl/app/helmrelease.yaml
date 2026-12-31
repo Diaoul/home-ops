@@ -191,7 +191,7 @@ spec:
           app:
             image:
               repository: ghcr.io/firecrawl/nuq-postgres
-              tag: latest@sha256:2f94aba07125fde1308de08cec41f65b2cc7dd374b6b8998b9b2b1bd25f3dbd0
+              tag: latest@sha256:0ffb5652a94d54149a4bb2b1947b54b46aa5ec392f6516169df970a7fd65ff88
             # The image's nuq.sql sizes WAL for production through ALTER SYSTEM: a write burst
             # outgrows the memory limit and the emptyDir. Command-line settings take precedence.
             args:
