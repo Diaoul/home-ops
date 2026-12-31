@@ -26,7 +26,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11.999@sha256:543d0009e21d2f888478ed6e9e97381c147c6194b4c58b29538a75f34490beaa
+              tag: 2.11.1000@sha256:689382f0d0b218e398928647e190baf29b86b227ed42ff2023ee08cfa5b13fc4
             # The default harness runs every role in one container, including a prefetch worker
             # that strands jobs without RabbitMQ; these are the package's `*:production` scripts.
             args:
