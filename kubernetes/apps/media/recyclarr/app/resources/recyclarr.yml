@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.3.0/schemas/config-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.4.0/schemas/config-schema.json
 sonarr:
   sonarr:
     base_url: http://sonarr.media.svc.cluster.local:8989
