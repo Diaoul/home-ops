@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/searxng/searxng
-              tag: 2026.12.29-66aa12c6f@sha256:98cd9865379b7e9140baffe5f2f6682a707ace5360c1f8dc4b47ae94f3790fa8
+              tag: 2027.1.2-e9cc1caf7@sha256:2ed53e31db80ec5bcf0de2147a52bd82b7415aa497a882e71ef04e8703394e52
             env:
               TZ: Europe/Paris
               SEARXNG_BASE_URL: https://search.diaoul.io
